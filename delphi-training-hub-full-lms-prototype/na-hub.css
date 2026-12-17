@@ -1,11 +1,58 @@
 [hidden] { display: none !important; }
-.main-content { height: 100vh; display: flex; flex-direction: column; }
-.topbar { flex: none; }
-#naFrame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: var(--brand-white); }
-.prototype-label { font-size: .8125rem; font-weight: var(--weight-strong); }
+.app-shell { grid-template-columns: 252px minmax(0, 1fr); background: #f3f7fc; }
+.sidebar {
+  padding: 22px 14px 18px;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--brand-blue) 94%, #101820), var(--brand-blue));
+  border-right: 1px solid rgba(255, 255, 255, .18);
+  box-shadow: 8px 0 32px rgba(16, 24, 32, .08);
+}
+.brand { padding-bottom: 16px; }
+.brand-logo { height: 48px; }
+.persona-control select {
+  color: var(--brand-white);
+  background: rgba(255, 255, 255, .12);
+  border: 1px solid rgba(255, 255, 255, .3);
+  backdrop-filter: blur(12px);
+}
+.persona-control select option { color: var(--brand-black); background: var(--brand-white); }
+.nav-item { border: 1px solid transparent; }
+.nav-item:hover { background: rgba(255, 255, 255, .12); }
+.nav-item.active {
+  color: var(--brand-white);
+  background: rgba(255, 255, 255, .17);
+  border-color: rgba(255, 255, 255, .28);
+  backdrop-filter: blur(12px);
+}
+.nav-item.active::before { display: none; }
+.main-content {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(140deg, #f8fbff, #edf4fb);
+}
+.topbar {
+  flex: none;
+  min-height: 82px;
+  padding: 14px 32px;
+  background: rgba(255, 255, 255, .78);
+  border-bottom: 1px solid rgba(0, 94, 210, .12);
+  box-shadow: 0 6px 24px rgba(16, 24, 32, .04);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+.topbar::after { display: none; }
+.topbar h1 { font-size: clamp(1.35rem, 2vw, 1.75rem); letter-spacing: -.35px; }
+#naFrame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: transparent; }
+.prototype-label { font-size: .875rem; font-weight: var(--weight-strong); }
+.button, .form-control, .persona-control select { font-size: 1rem; }
 .sidebar-footer .icon-button { cursor: pointer; }
 .signin-form button.link-button { display: inline-flex; align-items: center; }
+@media (max-width: 960px) {
+  .app-shell { grid-template-columns: 232px minmax(0, 1fr); }
+  .topbar { padding-inline: 24px; }
+}
 @media (max-width: 680px) {
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
+  .topbar { min-height: 68px; padding: 10px 16px; }
+  .topbar h1 { font-size: 1.25rem; }
   .prototype-label { display: none; }
-  .topbar h1 { font-size: 1.3rem; }
 }
