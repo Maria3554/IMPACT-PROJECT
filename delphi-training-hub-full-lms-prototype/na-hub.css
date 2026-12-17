@@ -5,7 +5,10 @@
   background: linear-gradient(155deg, color-mix(in srgb, var(--brand-blue) 94%, #101820), var(--brand-blue));
   border-right: 1px solid rgba(255, 255, 255, .18);
   box-shadow: 8px 0 32px rgba(16, 24, 32, .08);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
+.sidebar::-webkit-scrollbar { display: none; }
 .brand { padding-bottom: 16px; }
 .brand-logo { height: 48px; }
 .persona-control select {
