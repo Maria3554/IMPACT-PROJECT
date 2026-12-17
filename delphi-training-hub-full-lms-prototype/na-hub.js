@@ -43,6 +43,7 @@
     if (url.origin !== folder.origin || !url.pathname.startsWith(folder.pathname)) return null;
     const file = url.pathname.slice(folder.pathname.length);
     if (!/^[\w-]+\.html$/.test(file) || file === 'sign-in.html') return null;
+    url.searchParams.set('ui', 'glass-1');
     return file + url.search + url.hash;
   }
   function showSignIn(next) {
@@ -57,7 +58,7 @@
   function showCatalogue() {
     pendingPage = null;
     root.classList.remove('is-signed-out');
-    if (!signedIn) frame.src = base + lastPublicPage;
+    if (!signedIn) frame.src = base + localPage(lastPublicPage);
     $('#pageTitle').focus();
   }
 
@@ -80,6 +81,7 @@
       const items = signedIn ? roles[currentRole].nav : [['index.html', '⌕', 'Courses']];
       nav.innerHTML = items.map(([file, symbol, label]) =>
         '<a class="nav-item" href="' + base + file + '?role=' + (signedIn ? currentRole : 'learner') +
+        '&ui=glass-1' +
         '" target="na-workspace" aria-label="' + label + '" data-explain="Open ' + label + ' for the selected North America persona.">' +
         '<span class="nav-icon" aria-hidden="true">' + symbol + '</span><span>' + label + '</span></a>').join('');
       nav.dataset.role = navKey;
@@ -94,10 +96,10 @@
     persona.value = role;
     signInRole.value = role;
     if (signedIn) {
-      frame.src = base + (destination || roles[role].home + '?role=' + role);
+      frame.src = base + localPage(destination || roles[role].home + '?role=' + role);
       $('#pageTitle').textContent = roles[role].nav[0][2];
     } else if (!frame.getAttribute('src')) {
-      frame.src = base + lastPublicPage;
+      frame.src = base + localPage(lastPublicPage);
       $('#pageTitle').textContent = 'Courses';
     }
     $('#signInButton').hidden = signedIn;
@@ -172,7 +174,7 @@
       signedIn = false;
       pendingPage = null;
       lastPublicPage = 'index.html?role=learner';
-      frame.src = base + lastPublicPage;
+      frame.src = base + localPage(lastPublicPage);
       root.classList.remove('is-signed-out');
       $('#verifyForm').hidden = true; $('#signinForm').hidden = false;
       $('#signinPassword').value = ''; $('#verifyCode').value = '';
