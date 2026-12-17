@@ -43,7 +43,7 @@
     if (url.origin !== folder.origin || !url.pathname.startsWith(folder.pathname)) return null;
     const file = url.pathname.slice(folder.pathname.length);
     if (!/^[\w-]+\.html$/.test(file) || file === 'sign-in.html') return null;
-    url.searchParams.set('ui', 'glass-1');
+    url.searchParams.set('ui', 'glass-2');
     return file + url.search + url.hash;
   }
   function showSignIn(next) {
@@ -81,7 +81,7 @@
       const items = signedIn ? roles[currentRole].nav : [['index.html', '⌕', 'Courses']];
       nav.innerHTML = items.map(([file, symbol, label]) =>
         '<a class="nav-item" href="' + base + file + '?role=' + (signedIn ? currentRole : 'learner') +
-        '&ui=glass-1' +
+        '&ui=glass-2' +
         '" target="na-workspace" aria-label="' + label + '" data-explain="Open ' + label + ' for the selected North America persona.">' +
         '<span class="nav-icon" aria-hidden="true">' + symbol + '</span><span>' + label + '</span></a>').join('');
       nav.dataset.role = navKey;

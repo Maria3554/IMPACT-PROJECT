@@ -70,14 +70,20 @@
   }
   function position() {
     if (!active || !active.isConnected) { hide(); return; }
+    const dialog = tooltip.parentElement && tooltip.parentElement.matches('dialog[open]')
+      ? tooltip.parentElement : null;
+    const bounds = dialog ? dialog.getBoundingClientRect() : {
+      left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight
+    };
     const anchor = active.getBoundingClientRect();
     const box = tooltip.getBoundingClientRect();
-    const left = Math.max(8, Math.min(anchor.left, window.innerWidth - box.width - 8));
+    const left = Math.max(bounds.left + 8, Math.min(anchor.left, bounds.right - box.width - 8));
     const below = anchor.bottom + 8;
-    const top = below + box.height <= window.innerHeight - 8
-      ? below : Math.max(8, anchor.top - box.height - 8);
-    tooltip.style.left = left + 'px';
-    tooltip.style.top = top + 'px';
+    const top = below + box.height <= bounds.bottom - 8
+      ? below : Math.max(bounds.top + 8, anchor.top - box.height - 8);
+    tooltip.style.position = dialog ? 'absolute' : 'fixed';
+    tooltip.style.left = (left - bounds.left + (dialog ? dialog.scrollLeft : 0)) + 'px';
+    tooltip.style.top = (top - bounds.top + (dialog ? dialog.scrollTop : 0)) + 'px';
   }
   function show(control) {
     if (!control || control.disabled) return;

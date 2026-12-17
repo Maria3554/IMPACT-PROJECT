@@ -9,10 +9,10 @@
   const params = new URLSearchParams(location.search);
   if (window.name === 'na-workspace' && window.parent !== window) {
     const styles = document.createElement('link');
-    styles.rel = 'stylesheet'; styles.href = 'na-hub-embed.css?v=glass-1';
+    styles.rel = 'stylesheet'; styles.href = 'na-hub-embed.css?v=glass-2';
     document.head.appendChild(styles);
     const explanations = document.createElement('script');
-    explanations.src = 'stakeholder-popups.js';
+    explanations.src = 'stakeholder-popups.js?v=dialog-fix-1';
     explanations.onerror = () => {
       const error = document.createElement('p');
       error.setAttribute('role', 'alert');

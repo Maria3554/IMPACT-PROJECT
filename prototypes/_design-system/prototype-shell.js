@@ -70,7 +70,7 @@
       const url = new URL(a.getAttribute('href'), location.href);
       url.searchParams.set('brand', html.dataset.brand);
       url.searchParams.set('role', a.dataset.asRole || body.dataset.role);
-      url.searchParams.set('ui', 'glass-1');
+      url.searchParams.set('ui', 'glass-2');
       url.searchParams.delete('state');
       a.href = url.toString();
     });
@@ -122,7 +122,7 @@
       const url = new URL(PERSONA_HOME[r.value], ROOT);
       url.searchParams.set('brand', html.dataset.brand);
       url.searchParams.set('role', r.value);
-      url.searchParams.set('ui', 'glass-1');
+      url.searchParams.set('ui', 'glass-2');
       location.href = url.href;
     });
   }
