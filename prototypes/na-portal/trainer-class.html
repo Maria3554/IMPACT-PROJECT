@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Class detail – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-staff.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="staff" data-role="trainer" data-roles="trainer admin" data-page="trainer-class" data-states="default empty">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container stack-lg">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+        <li data-visible-to="trainer"><a href="trainer-dashboard.html">My classes</a></li>
+        <li data-visible-to="admin"><a href="admin-dashboard.html">Dashboard</a></li>
+        <li aria-current="page">Class detail</li></ol></nav>
+
+      <section class="stack" aria-labelledby="c-title">
+        <h1 class="h2" id="c-title">Class</h1>
+        <div class="chip-row" id="c-chips"></div>
+        <ul class="meta meta--inline" id="c-facts"></ul>
+      </section>
+
+      <div class="split-2">
+        <section class="panel stack" aria-labelledby="att-h">
+          <div class="row row--between">
+            <h2 id="att-h" class="h3">Attendees (<span id="att-count">0</span>)</h2>
+            <button type="button" class="btn btn--outline btn--sm" id="dl-att" data-state-view="default"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Download list (CSV)</button>
+          </div>
+          <div class="table-wrap" data-state-view="default">
+            <table class="table">
+              <caption class="sr-only">Learners booked on this class</caption>
+              <thead><tr><th scope="col">#</th><th scope="col">Learner</th><th scope="col">Shop</th><th scope="col">Email</th><th scope="col">Booking ID</th><th scope="col">Identity</th></tr></thead>
+              <tbody id="att-rows"></tbody>
+            </table>
+          </div>
+          <div class="empty-state" data-state-view="empty">
+            <svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>
+            <h3>No learners booked yet</h3>
+            <p>Learners appear here as soon as they book. You'll also see them in the reminder emails.</p>
+          </div>
+          <p class="tbc-note">Identity-verification method. "Verified" means the learner's account passed the sign-up check.</p>
+        </section>
+
+        <aside class="stack">
+          <section class="panel stack" id="c-where" aria-label="Location or joining details"></section>
+          <section class="panel panel--alt stack" aria-labelledby="rem-h">
+            <h2 id="rem-h" class="h3">Notifications to everyone booked</h2>
+            <ul class="list" id="c-reminders"></ul>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

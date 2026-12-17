@@ -1,0 +1,6 @@
+.stakeholder-tooltip {
+  position: fixed; z-index: 10000; width: max-content; max-width: min(320px, calc(100vw - 16px));
+  padding: 12px 14px; color: #fff; background: #101820; border-radius: 4px 12px 4px 4px;
+  box-shadow: 0 6px 20px rgba(16, 24, 32, .3); font: 14px/1.45 Arial, sans-serif;
+}
+.stakeholder-tooltip[hidden] { display: none; }

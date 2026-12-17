@@ -1,0 +1,11 @@
+[hidden] { display: none !important; }
+.main-content { height: 100vh; display: flex; flex-direction: column; }
+.topbar { flex: none; }
+#naFrame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: var(--brand-white); }
+.prototype-label { font-size: .8125rem; font-weight: var(--weight-strong); }
+.sidebar-footer .icon-button { cursor: pointer; }
+.signin-form button.link-button { display: inline-flex; align-items: center; }
+@media (max-width: 680px) {
+  .prototype-label { display: none; }
+  .topbar h1 { font-size: 1.3rem; }
+}

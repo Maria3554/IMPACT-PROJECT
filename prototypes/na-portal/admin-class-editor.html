@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schedule a class – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-staff.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="staff" data-role="admin" data-roles="admin trainer" data-page="admin-class-editor">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol>
+        <li data-visible-to="admin"><a href="admin-courses.html">Courses</a></li>
+        <li data-visible-to="trainer"><a href="trainer-dashboard.html">My classes</a></li>
+        <li aria-current="page">Schedule a class</li></ol></nav>
+      <h1 class="h2">Schedule a class</h1>
+      <p class="lead">Create an in-person or virtual class and publish it to the public catalogue.</p>
+
+      <form id="editor-form" novalidate>
+        <div class="alert" id="ce-errors" role="alert" tabindex="-1" hidden></div>
+
+        <fieldset class="form-section">
+          <legend>Course</legend>
+          <div class="field">
+            <label for="ce-course">Course</label>
+            <select class="select" id="ce-course"></select>
+            <div id="ce-course-info" class="stack"></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Type and location</legend>
+          <div class="option-list" role="radiogroup" aria-label="Class type">
+            <label class="option"><input type="radio" name="ce-type" id="ce-type-inperson" value="In-person" checked><span><strong>In-person</strong><br><span class="hint">At a training center or another address</span></span></label>
+            <label class="option"><input type="radio" name="ce-type" id="ce-type-virtual" value="Virtual"><span><strong>Virtual</strong><br><span class="hint">Live online with a meeting link</span></span></label>
+          </div>
+          <div id="ce-inperson" class="stack">
+            <div class="field"><label for="ce-venue">Location</label><select class="select" id="ce-venue"></select></div>
+            <div class="field" id="ce-other-wrap" hidden><label for="ce-address">Full address</label><input class="input" id="ce-address" placeholder="Street, City, State ZIP"></div>
+          </div>
+          <div id="ce-virtual" class="field" hidden>
+            <label for="ce-link">Meeting link</label>
+            <input class="input" id="ce-link" type="url" placeholder="https://">
+            <p class="hint">Sent to learners in the booking notification and every reminder.</p>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Date and time</legend>
+          <div class="form-grid">
+            <div class="field"><label for="ce-date">Date</label><input class="input" type="date" id="ce-date" value="2027-03-10" min="2027-01-12"></div>
+            <div class="field" id="ce-end-date-wrap" hidden><label for="ce-end-date">End date (multi-day course)</label><input class="input" type="date" id="ce-end-date"></div>
+            <div class="field"><label for="ce-start">Start time</label><input class="input" type="time" id="ce-start" value="08:00"></div>
+            <div class="field"><label for="ce-end">End time</label><input class="input" type="time" id="ce-end" value="16:00"></div>
+            <div class="field"><label for="ce-tz">Time zone</label>
+              <select class="select" id="ce-tz"><option value="ET">Eastern Time (ET)</option><option value="CT">Central Time (CT)</option><option value="MT">Mountain Time (MT)</option><option value="PT">Pacific Time (PT)</option></select>
+              <p class="hint">Set from the location. Learners see times in this time zone.</p></div>
+          </div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Trainer</legend>
+          <div class="field">
+            <label for="ce-trainer">Trainer</label>
+            <select class="select" id="ce-trainer"></select>
+            <p class="hint">Choose "Open to claim" to let any trainer claim the class from their dashboard.</p>
+            <p class="hint" id="ce-trainer-subjects" aria-live="polite"></p>
+          </div>
+          <div class="alert" id="ce-conflict" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><p id="ce-conflict-text"></p></div>
+          <p class="tbc-note">Trainer scheduling and claiming rules – who approves, and how conflicts are handled.</p>
+          <p class="tbc-note" id="trainer-approval" hidden>Whether a class scheduled by a trainer needs Training Administrator approval before it is published.</p>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Seats and price</legend>
+          <div class="form-grid">
+            <div class="field"><label for="ce-seats">Seats</label><input class="input" type="number" id="ce-seats" min="1" value="12" inputmode="numeric"></div>
+            <div class="field"><label for="ce-price">Price per place (USD)</label><input class="input" type="number" id="ce-price" min="0" step="0.01" inputmode="decimal" data-sample>
+              <p class="hint">Defaults to the course price. One public price – there is no separate business price in North America.</p></div>
+          </div>
+        </fieldset>
+
+        <section class="note">
+          <p><strong>Automatic notifications:</strong> everyone booked gets a booking notification with a calendar invite, then reminders 2 weeks, 1 week and 24 hours before the class. <a href="admin-notifications.html" data-visible-to="admin">View reminder schedule</a></p>
+        </section>
+
+        <div class="action-bar">
+          <button type="button" class="btn btn--outline" id="ce-draft">Save draft</button>
+          <button type="button" class="btn btn--outline" id="ce-preview"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>Preview</button>
+          <button type="submit" class="btn btn--primary">Publish class</button>
+        </div>
+      </form>
+
+      <section id="ce-success" class="alert alert--success" role="status" tabindex="-1" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg>
+        <div class="stack">
+          <p><strong>Class published</strong></p>
+          <p id="ce-success-text"></p>
+          <div class="row">
+            <a class="btn btn--primary" id="ce-view-public" href="index.html" data-as-role="learner">View in public catalogue</a>
+            <a class="btn btn--outline" href="admin-class-editor.html">Schedule another class</a>
+            <a class="btn btn--outline" href="admin-dashboard.html" data-visible-to="admin">Back to dashboard</a>
+            <a class="btn btn--outline" href="trainer-dashboard.html" data-visible-to="trainer">Back to my classes</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog class="dialog dialog--wide" id="preview-dialog" aria-labelledby="preview-h">
+    <div class="dialog__body">
+      <h2 id="preview-h" class="h3">Preview – how customers see this class</h2>
+      <div id="preview-body" class="preview-grid"></div>
+      <div class="dialog__actions"><button type="button" class="btn btn--outline" data-close-dialog>Close preview</button></div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

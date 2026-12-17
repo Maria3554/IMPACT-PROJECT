@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courses – Training Administrator – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-staff.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="staff" data-role="admin" data-roles="admin" data-page="admin-courses" data-states="default loading error">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container stack-lg">
+      <div class="page-head">
+        <h1 class="h2">Courses</h1>
+        <div class="row">
+          <button type="button" class="btn btn--outline" id="sync-now"><svg class="icon" aria-hidden="true"><use href="#i-sync"></use></svg>Sync now</button>
+          <button type="button" class="btn btn--primary" id="create-course">Create instructor-led course</button>
+        </div>
+      </div>
+
+      <div class="alert alert--info">
+        <svg class="icon" aria-hidden="true"><use href="#i-sync"></use></svg>
+        <div>
+          <p><strong>Self-paced courses are imported from Absorb LMS.</strong> Last sync: <span data-last-sync>Mon, Jan 11, 2027, 6:00 AM ET</span> · 3 self-paced courses · 0 errors.</p>
+          <p>Self-paced course details remain read-only here. Training Administrators create instructor-led courses in the portal, then schedule in-person or virtual classes.</p>
+        </div>
+      </div>
+      <p class="tbc-note">Please confirm that only self-paced courses come from Absorb, and that in-person and virtual course creation is managed by Training Administrators in the portal.</p>
+      <div class="alert alert--success" id="course-created" role="status" hidden>
+        <div><p id="course-created-message"></p><a class="btn btn--primary" id="schedule-created" href="admin-class-editor.html">Schedule a class</a></div>
+      </div>
+
+      <div data-state-view="error" class="alert" role="alert">
+        <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+        <div><p><strong>The last sync with Absorb failed at 6:00 AM ET.</strong></p>
+          <p>The course list below may be out of date. Existing classes and bookings are not affected. Try again, or contact IT support if it keeps failing.</p>
+          <button type="button" class="btn btn--secondary" data-retry>Try sync again</button></div>
+      </div>
+
+      <form class="toolbar" role="search" aria-label="Search courses" onsubmit="return false">
+        <div class="field"><label for="c-q">Search</label><input class="input" type="search" id="c-q" placeholder="Course name, code or Absorb ID"></div>
+        <div class="field"><label for="c-format">Course type</label>
+          <select class="select" id="c-format"><option value="">All types</option><option value="instructor">Instructor-led (in-person or virtual)</option><option value="self">Self-paced</option></select></div>
+      </form>
+      <p class="caption" id="c-count" role="status"></p>
+
+      <div class="table-wrap" data-state-view="default error">
+        <table class="table">
+          <caption class="sr-only">Instructor-led and self-paced courses</caption>
+          <thead><tr><th scope="col">Course</th><th scope="col">Type</th><th scope="col">Duration</th><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Activity</th><th scope="col">Action</th></tr></thead>
+          <tbody id="course-rows"></tbody>
+        </table>
+      </div>
+      <div data-state-view="loading" aria-busy="true"><p class="sr-only" role="status">Loading courses…</p><div class="skeleton skeleton--row"></div><div class="skeleton skeleton--row"></div><div class="skeleton skeleton--row"></div></div>
+
+      <p class="tbc-note">Absorb integration details for self-paced courses – which fields sync, how often, and whether course status (Active / Inactive) comes from Absorb.</p>
+    </div>
+  </main>
+
+  <dialog class="dialog dialog--wide" id="create-course-dialog" aria-labelledby="create-course-title">
+    <form class="dialog__body" id="create-course-form" novalidate>
+      <h2 class="h3" id="create-course-title">Create instructor-led course</h2>
+      <p>Create a course for in-person or virtual delivery. After saving, schedule a class to make it available for booking.</p>
+      <div class="alert" id="new-course-error" role="alert" hidden></div>
+      <div class="form-grid form-grid--2">
+        <div class="field"><label for="new-course-title">Course name</label><input class="input" id="new-course-title" maxlength="120" required></div>
+        <div class="field"><label for="new-course-code">Course code</label><input class="input" id="new-course-code" maxlength="40" placeholder="TRN-EXAMPLE-101" required></div>
+        <div class="field"><label for="new-course-duration">Duration</label><input class="input" id="new-course-duration" maxlength="80" placeholder="For example: 1 day or 3 hours" required></div>
+        <div class="field"><label for="new-course-price">Default price per place (USD)</label><input class="input" type="number" id="new-course-price" min="0" step="0.01" required></div>
+      </div>
+      <div class="field"><label for="new-course-summary">Course description</label><textarea class="input" id="new-course-summary" maxlength="500" required></textarea></div>
+      <div class="field"><label for="new-course-outcome">What learners will learn</label><input class="input" id="new-course-outcome" maxlength="200" required></div>
+      <div class="field"><label for="new-course-audience">Who the course is for</label><input class="input" id="new-course-audience" maxlength="200" required></div>
+      <div class="field"><label for="new-course-prerequisite">Prerequisites</label><input class="input" id="new-course-prerequisite" maxlength="200" placeholder="For example: None" required></div>
+      <p class="tbc-note">Confirm that only self-paced courses are imported from Absorb and that instructor-led courses are created in the portal.</p>
+      <div class="dialog__actions">
+        <button type="submit" class="btn btn--primary">Create course</button>
+        <button type="button" class="btn btn--outline" data-close-dialog>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

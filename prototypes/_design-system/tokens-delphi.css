@@ -1,0 +1,83 @@
+/* Delphi brand tokens – source: Delphi Brand Guidelines 1.0 (06.2025)
+   Do not add colours that are not in the guideline. */
+
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;400;700&display=swap");
+
+/* Bundled Lexend Deca from the Delphi Training Hub design package (works offline); Google Fonts above is the fallback. */
+@font-face { font-family: "Lexend Deca Bundled"; src: url("../../delphi-training-hub-full-lms-prototype/assets/lexend-deca-200.ttf") format("truetype"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "Lexend Deca Bundled"; src: url("../../delphi-training-hub-full-lms-prototype/assets/lexend-deca-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lexend Deca Bundled"; src: url("../../delphi-training-hub-full-lms-prototype/assets/lexend-deca-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Core palette */
+  --brand-blue: #005ED2;        /* hero colour */
+  --brand-gray-light: #D9D9D6;
+  --brand-black: #101820;
+  --brand-white: #FFFFFF;
+  /* Secondary – UI and infographics only */
+  --brand-green: #00AA13;
+  --brand-orange: #FF8F1C;
+  --brand-pink: #F395C7;
+
+  /* Semantic roles (approved combinations only) */
+  --color-page: var(--brand-white);
+  --color-surface: var(--brand-white);
+  --color-surface-alt: var(--brand-gray-light);
+  --color-text: var(--brand-black);
+  --color-text-muted: var(--brand-black);
+  --color-border: var(--brand-gray-light);
+  --color-header-bg: var(--brand-white);
+  --color-header-text: var(--brand-black);
+  --color-footer-bg: var(--brand-blue);
+  --color-footer-text: var(--brand-white);
+  --color-hero-bg: var(--brand-blue);
+  --color-hero-text: var(--brand-white);
+  --color-accent: var(--brand-blue);              /* never as text on black or grey */
+  --color-focus: var(--brand-blue);
+
+  --btn-primary-bg: var(--brand-blue);
+  --btn-primary-text: var(--brand-white);
+  --btn-primary-hover-bg: var(--brand-black);
+  --btn-secondary-bg: var(--brand-black);
+  --btn-secondary-text: var(--brand-white);
+  --btn-outline-border: var(--brand-blue);
+  --btn-outline-text: var(--brand-blue);
+
+  /* Status – secondary UI palette as fills with black text */
+  --status-success-bg: var(--brand-green);       --status-success-text: var(--brand-black);  --status-success-border: var(--brand-green);
+  --status-warning-bg: var(--brand-orange);      --status-warning-text: var(--brand-black);  --status-warning-border: var(--brand-orange);
+  --status-error-bg: var(--brand-white);         --status-error-text: var(--brand-black);    --status-error-border: var(--brand-black);
+  --status-neutral-bg: var(--brand-gray-light);  --status-neutral-text: var(--brand-black);  --status-neutral-border: var(--brand-gray-light);
+  --status-highlight-bg: var(--brand-pink);      --status-highlight-text: var(--brand-black);--status-highlight-border: var(--brand-pink);
+
+  /* The bundled Lexend files currently render with missing glyphs; keep stakeholder previews legible until validated files are supplied. */
+  --font-heading: Arial, "Lexend Deca Bundled", "Lexend Deca", Tenorite, "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+  --font-body: Arial, "Lexend Deca Bundled", "Lexend Deca", Tenorite, "Noto Sans SC", "Noto Sans JP", "Noto Sans KR", sans-serif;
+  --font-cta: Arial, "Lexend Deca Bundled", "Lexend Deca", Tenorite, sans-serif;
+  --weight-h1: 200;  --weight-h2: 200;  --weight-body: 400;  --weight-strong: 700;  --weight-cta: 700;
+  --transform-h1: none;
+  --transform-cta: none;
+  --size-cta: 16px;
+  --letter-cta: 0;
+
+  /* Training Hub shape language: one larger rounded top-right corner, echoing the rounded corner of the 'D' frame */
+  --radius-sm: 3px 15px 3px 3px;
+  --radius-md: 4px 24px 4px 4px;
+  --radius-lg: 4px 48px 4px 4px;
+  --radius-footer-top: 0;
+
+  --logo-height: 60px;                            /* guideline: minimum digital height 60px */
+
+  --shadow-card: 0 2px 8px rgba(16, 24, 32, 0.08);  /* subtle grounding shadow, as for product shots */
+  --space-unit: 8px;
+}
+
+/* NA portal: white header with the Delphi Blue logo (guideline p.10 / p.50), Black footer bar (white on Black – approved any size) */
+body[data-region="na"] {
+  --color-header-bg: var(--brand-white);
+  --color-header-text: var(--brand-black);
+  --color-header-accent: var(--brand-blue);       /* current-page underline (non-text) */
+  --color-header-border: var(--brand-gray-light);
+  --color-footer-bg: var(--brand-black);
+  --color-footer-text: var(--brand-white);
+}

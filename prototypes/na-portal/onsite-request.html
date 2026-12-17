@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Request on-site training – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-public.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="public" data-role="purchaser" data-page="onsite-request" data-states="default error">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="split-2">
+        <div class="stack">
+          <h1 class="h2">Request on-site training</h1>
+          <p class="lead">We bring the training to you: a Delphi trainer travels to your shop or fleet depot and trains your team on your own equipment.</p>
+
+          <div data-state-view="error" class="alert" role="alert">
+            <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+            <div><p><strong>We couldn't send your request.</strong></p><p>Your details are kept. Please try again, or email na-training@example.com.</p>
+              <button type="button" class="btn btn--secondary" data-retry>Try again</button></div>
+          </div>
+
+          <form id="onsite-form" class="stack" novalidate>
+            <div class="alert" id="os-errors" role="alert" tabindex="-1" hidden></div>
+
+            <fieldset class="form-section">
+              <legend>Your shop</legend>
+              <div class="form-grid">
+                <div class="field"><label for="os-shop">Shop or fleet name</label><input class="input" id="os-shop" autocomplete="organization"></div>
+                <div class="field"><label for="os-contact">Contact name</label><input class="input" id="os-contact" autocomplete="name"></div>
+                <div class="field"><label for="os-email">Contact email</label><input class="input" id="os-email" type="email" autocomplete="email"></div>
+                <div class="field"><label for="os-phone">Phone (optional)</label><input class="input" id="os-phone" type="tel" autocomplete="tel"></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend>Training</legend>
+              <div class="form-grid">
+                <div class="field"><label for="os-course">Course</label><select class="select" id="os-course"></select></div>
+                <div class="field"><label for="os-staff">Number of staff</label><input class="input" id="os-staff" type="number" min="1" inputmode="numeric" value="8"></div>
+                <div class="field"><label for="os-date">Preferred date</label><input class="input" id="os-date" type="date" min="2027-01-25" value="2027-03-16"><p class="hint">At least 2 weeks from today, so reminders can go out.</p></div>
+                <div class="field"><label for="os-tz">Your time zone</label>
+                  <select class="select" id="os-tz"><option value="ET" selected>Eastern Time (ET)</option><option value="CT">Central Time (CT)</option><option value="MT">Mountain Time (MT)</option><option value="PT">Pacific Time (PT)</option></select></div>
+              </div>
+            </fieldset>
+
+            <fieldset class="form-section">
+              <legend>Where the trainer should come</legend>
+              <div class="form-grid">
+                <div class="field"><label for="os-address">Street address</label><input class="input" id="os-address" autocomplete="address-line1"></div>
+                <div class="field"><label for="os-city">City</label><input class="input" id="os-city" autocomplete="address-level2"></div>
+                <div class="field"><label for="os-state">State</label>
+                  <select class="select" id="os-state" autocomplete="address-level1"><option value="">Choose</option><option>IL</option><option>IN</option><option>MI</option><option>OH</option><option>TX</option><option>CA</option><option>Other</option></select></div>
+                <div class="field"><label for="os-zip">ZIP code</label><input class="input" id="os-zip" inputmode="numeric" autocomplete="postal-code"></div>
+              </div>
+              <div class="field"><label for="os-notes">Anything the trainer should know? (optional)</label><textarea class="input" id="os-notes" placeholder="For example: number of bays, vehicles available, parking"></textarea></div>
+            </fieldset>
+
+            <p class="tbc-note">On-site / fleet pricing and approval flow. You will not be charged when you send this request.</p>
+            <div class="action-bar"><button type="submit" class="btn btn--primary">Send request</button></div>
+          </form>
+
+          <section id="os-success" class="alert alert--success" role="status" tabindex="-1" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg>
+            <div>
+              <p><strong>Request sent</strong></p>
+              <p id="os-success-text"></p>
+              <p>What happens next: the training team reviews your request and assigns a trainer. You'll get an email with the trainer, the confirmed date and the price.</p>
+              <a class="btn btn--secondary" href="index.html">Back to courses</a>
+            </div>
+          </section>
+        </div>
+
+        <aside class="stack">
+          <section class="panel panel--alt stack" aria-labelledby="how-h">
+            <h2 id="how-h" class="h3">How on-site training works</h2>
+            <ol>
+              <li>You send a request.</li>
+              <li>A Training Administrator assigns a trainer and confirms the date.</li>
+              <li>Your staff get booking notifications and reminders.</li>
+              <li>The trainer arrives at your shop on the day.</li>
+            </ol>
+          </section>
+          <section class="panel stack" aria-labelledby="mine-h">
+            <h2 id="mine-h" class="h3">Your on-site requests</h2>
+            <div id="my-requests"></div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in or create an account – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-public.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="public" data-role="learner" data-roles="learner purchaser" data-page="sign-in">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="split-2">
+        <div class="stack">
+          <h1 class="h2">Sign in to book</h1>
+          <ol class="stepper" aria-label="Account steps">
+            <li id="stepper-account" aria-current="step">Account</li>
+            <li id="stepper-verify">Verify identity</li>
+          </ol>
+
+          <section id="step-account" aria-label="Sign in or create an account">
+            <div class="tabs" role="tablist" aria-label="Account">
+              <button type="button" role="tab" id="tab-signin" aria-selected="true" aria-controls="panel-signin">Sign in</button>
+              <button type="button" role="tab" id="tab-create" aria-selected="false" aria-controls="panel-create">Create account</button>
+            </div>
+
+            <div id="panel-signin" role="tabpanel" aria-labelledby="tab-signin">
+              <form id="signin-form" class="stack" novalidate>
+                <div class="field">
+                  <label for="si-email">Email</label>
+                  <input class="input" id="si-email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="si-password">Password</label>
+                  <input class="input" id="si-password" type="password" autocomplete="current-password" required value="sample-password">
+                </div>
+                <p><a href="#">Forgot your password?</a></p>
+                <button type="submit" class="btn btn--primary">Sign in</button>
+              </form>
+            </div>
+
+            <div id="panel-create" role="tabpanel" aria-labelledby="tab-create" hidden>
+              <form id="create-form" class="stack" novalidate>
+                <div class="alert" id="create-errors" role="alert" tabindex="-1" hidden></div>
+                <div class="field">
+                  <label for="ca-name">Full name</label>
+                  <input class="input" id="ca-name" autocomplete="name" required>
+                </div>
+                <div class="field">
+                  <label for="ca-email">Email</label>
+                  <input class="input" id="ca-email" type="email" autocomplete="email" required>
+                </div>
+                <div class="field">
+                  <label for="ca-shop">Shop or company (optional)</label>
+                  <input class="input" id="ca-shop" autocomplete="organization">
+                </div>
+                <div class="field">
+                  <label for="ca-phone">Mobile phone (optional)</label>
+                  <input class="input" id="ca-phone" type="tel" autocomplete="tel">
+                  <p class="hint">Only used for class updates if text messages are confirmed as a channel.</p>
+                </div>
+                <div class="field">
+                  <label for="ca-password">Password</label>
+                  <input class="input" id="ca-password" type="password" autocomplete="new-password" required>
+                  <p class="hint">At least 8 characters.</p>
+                </div>
+                <label class="check" for="ca-terms"><input type="checkbox" id="ca-terms"> I accept the <a href="#">terms</a> and have read the <a href="#">privacy notice</a>.</label>
+                <label class="check" for="ca-news"><input type="checkbox" id="ca-news"> Send me news about new Delphi training courses (optional).</label>
+                <button type="submit" class="btn btn--primary">Create account</button>
+              </form>
+            </div>
+          </section>
+
+          <section id="step-verify" aria-labelledby="verify-h" hidden>
+            <h2 id="verify-h" class="h3">Verify your identity</h2>
+            <p>We sent a 6-digit code to <strong id="verify-email"></strong>. Enter it below to confirm it's you.</p>
+            <form id="verify-form" class="stack" novalidate>
+              <div class="field">
+                <label for="v-code">Verification code</label>
+                <input class="input input--key" id="v-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+              </div>
+              <div class="row">
+                <button type="submit" class="btn btn--primary">Verify and continue</button>
+                <button type="button" class="link-btn" id="resend">Send a new code</button>
+              </div>
+            </form>
+            <p class="note">Prototype: any 6 digits work. Enter 000000 to see the error message.</p>
+          </section>
+
+          <section id="step-done" class="alert alert--success" role="status" tabindex="-1" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <div>
+              <p><strong>You're signed in and your identity is verified.</strong></p>
+              <p>We kept the class you chose.</p>
+              <a class="btn btn--primary" id="continue-link" href="index.html">Continue to checkout</a>
+            </div>
+          </section>
+
+          <p class="tbc-note">Registration and identity-verification method (for example an email code or a text message). The code step above is a placeholder.</p>
+        </div>
+
+        <aside class="panel panel--alt stack" aria-labelledby="why-h">
+          <h2 id="why-h" class="h3">Why we ask you to sign in</h2>
+          <ul class="meta">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span>Trainers know who is attending</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>Booking details, joining links and reminders reach you</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg><span>Activation keys and self-paced courses are linked to your account</span></li>
+          </ul>
+          <p>Browsing courses never requires an account.</p>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

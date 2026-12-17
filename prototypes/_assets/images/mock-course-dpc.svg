@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t">
+  <title id="t">Mock image: diesel pump on a calibration test bench</title>
+  <rect width="640" height="360" fill="#E6E6E6"/>
+  <rect x="0" y="250" width="640" height="110" fill="#B3B3B3"/>
+  <g fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="140" y="120" width="360" height="110" rx="8"/>
+    <rect x="200" y="70" width="140" height="70" rx="8"/>
+    <circle cx="420" cy="175" r="30"/>
+    <path d="M420 175l18 -14M180 160h80M180 190h120"/>
+  </g>
+  <rect x="16" y="16" width="148" height="30" rx="4" fill="#000000"/>
+  <text x="90" y="36" font-size="14" font-family="sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">MOCK IMAGE</text>
+  <text x="320" y="300" font-size="16" font-family="sans-serif" fill="#000000" text-anchor="middle">Replace with approved photo: diesel pump on a test bench</text>
+</svg>

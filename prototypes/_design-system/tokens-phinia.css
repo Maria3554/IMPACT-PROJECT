@@ -1,0 +1,78 @@
+/* PHINIA brand tokens – source: PHINIA Brand Guidelines, May 2026
+   Do not add colours that are not in the guideline. */
+
+/* Jeko is a licensed font. Add the files to ../_assets/fonts/ only if supplied by the brand team. */
+@font-face { font-family: "Jeko"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("../_assets/fonts/Jeko-Medium.woff2") format("woff2"); }
+@font-face { font-family: "Jeko"; font-weight: 900; font-style: normal; font-display: swap;
+  src: url("../_assets/fonts/Jeko-Black.woff2") format("woff2"); }
+
+:root {
+  /* Primary palette (~70%) */
+  --brand-black: #000000;
+  --brand-red: #FF1D1D;
+  --brand-white: #FFFFFF;
+  /* Secondary palette (~30%) */
+  --brand-purple: #541C3E;
+  --brand-gray-dark: #808080;
+  --brand-gray-medium: #B3B3B3;
+  --brand-gray-light: #E6E6E6;
+  /* Tertiary – DATA VISUALISATION ONLY */
+  --data-iris-blue: #60488A;
+  --data-fuchsia: #B13F8F;
+  --data-gold: #C18236;
+  --data-sand: #D6B5AB;
+  --data-steel: #8395BD;
+
+  /* Semantic roles (approved combinations only) */
+  --color-page: var(--brand-white);
+  --color-surface: var(--brand-white);
+  --color-surface-alt: var(--brand-gray-light);
+  --color-text: var(--brand-black);
+  --color-text-muted: var(--brand-black);        /* gray text on white is not an approved pair */
+  --color-border: var(--brand-gray-medium);
+  --color-header-bg: var(--brand-black);
+  --color-header-text: var(--brand-white);
+  --color-footer-bg: var(--brand-black);
+  --color-footer-text: var(--brand-white);
+  --color-hero-bg: var(--brand-black);
+  --color-hero-text: var(--brand-white);
+  --color-accent: var(--brand-red);               /* large text (18px+) & graphics only */
+  --color-focus: var(--brand-red);
+
+  --btn-primary-bg: var(--brand-red);             /* white on red: 18px+ only -> CTA font-size 18px */
+  --btn-primary-text: var(--brand-white);
+  --btn-primary-hover-bg: var(--brand-black);
+  --btn-secondary-bg: var(--brand-black);
+  --btn-secondary-text: var(--brand-white);
+  --btn-outline-border: var(--brand-black);
+  --btn-outline-text: var(--brand-black);
+
+  /* Status (prototype convention – see docs/brand/phinia.md) */
+  --status-success-bg: var(--brand-gray-light);  --status-success-text: var(--brand-black);  --status-success-border: var(--brand-gray-light);
+  --status-warning-bg: var(--brand-purple);      --status-warning-text: var(--brand-white);  --status-warning-border: var(--brand-purple);
+  --status-error-bg: var(--brand-white);         --status-error-text: var(--brand-black);    --status-error-border: var(--brand-red);
+  --status-neutral-bg: var(--brand-gray-medium); --status-neutral-text: var(--brand-black);  --status-neutral-border: var(--brand-gray-medium);
+  --status-highlight-bg: var(--brand-black);     --status-highlight-text: var(--brand-white);--status-highlight-border: var(--brand-black);
+
+  /* Typography */
+  --font-heading: "Jeko", "Franklin Gothic Medium", "Franklin Gothic", Arial, sans-serif;
+  --font-body: "Jeko", "Franklin Gothic Book", "Franklin Gothic", Arial, sans-serif;
+  --font-cta: "Jeko", "Franklin Gothic Medium", "Franklin Gothic", Arial, sans-serif;
+  --weight-h1: 500;  --weight-h2: 500;  --weight-body: 500;  --weight-strong: 900;  --weight-cta: 900;
+  --transform-h1: uppercase;
+  --transform-cta: uppercase;
+  --size-cta: 18px;                               /* keeps white-on-red within the approved 18px+ rule */
+  --letter-cta: 0.02em;
+
+  /* Graphic device: radius = 5–10% of device height */
+  --radius-sm: 6px;     /* buttons, chips, inputs */
+  --radius-md: 16px;    /* cards ~200–320px tall */
+  --radius-lg: 24px;    /* hero devices ~300–480px tall */
+  --radius-footer-top: 0;                         /* footer top corners stay square */
+
+  --logo-height: 52px;                            /* guideline: minimum ~52px on screen */
+
+  --shadow-card: none;
+  --space-unit: 8px;
+}

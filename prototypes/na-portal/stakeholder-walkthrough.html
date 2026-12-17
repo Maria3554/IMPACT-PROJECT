@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Guided stakeholder walkthrough of the North America Delphi Training Portal prototype.">
+  <title>North America stakeholder walkthrough – Delphi Training</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-walkthrough.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="public" data-role="learner" data-roles="admin trainer purchaser learner" data-page="walkthrough">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container stack-lg">
+      <section class="hero" aria-labelledby="walkthrough-title">
+        <p class="caption">North America · Stakeholder presentation</p>
+        <h1 id="walkthrough-title">One training experience, four clear roles</h1>
+        <p class="lead">Explore how customers find and book classes, teams buy self-paced access, trainers manage delivery, and the Training Administrator keeps everything moving.</p>
+        <p class="accent">Everything in motion</p>
+        <div class="row">
+          <a class="btn btn--secondary" href="index.html" data-as-role="learner">Explore available courses</a>
+          <a class="btn btn--outline" href="admin-dashboard.html" data-as-role="admin">Open Training Administrator dashboard</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="model-title" class="stack">
+        <div>
+          <h2 id="model-title" class="h2">The North America model</h2>
+          <p>These are clickable screens with fictional sample data—not a production system. Use the Persona control at the bottom of the screen to switch roles at any point.</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card"><div class="card__body">
+            <h3>In-person classes</h3>
+            <p>Instructor-led at a training center or a customer's shop. A booking confirms each learner's place; no activation key is needed.</p>
+          </div></article>
+          <article class="card"><div class="card__body">
+            <h3>Virtual classes</h3>
+            <p>Instructor-led live online. Joining details are shared with booked learners; no activation key is needed.</p>
+          </div></article>
+          <article class="card"><div class="card__body">
+            <h3>Self-paced courses</h3>
+            <p>Delivered in Absorb LMS. A successful purchase creates one activation key per place, with one year of access from activation.</p>
+          </div></article>
+        </div>
+        <div class="note"><strong>NA-specific:</strong> one public price per place, no distributor portal, and no B2B/B2C price split. Purchaser and Learner are distinct roles, though one person may be both.</div>
+      </section>
+
+      <section aria-labelledby="roles-title" class="stack">
+        <div>
+          <h2 id="roles-title" class="h2">Who can do what</h2>
+          <p>Each persona sees the work and information they need—no distributor portal or cross-customer access.</p>
+        </div>
+        <div class="grid grid--3">
+          <article class="card"><div class="card__body">
+            <h3>Training Administrator</h3>
+            <p>Creates instructor-led courses; manages classes, sample trainer and user profiles, bookings, activation keys and reminders; and reviews reports. Self-paced courses come from Absorb (source split to be confirmed).</p>
+          </div></article>
+          <article class="card"><div class="card__body">
+            <h3>Trainer</h3>
+            <p>Sees assigned classes, classes open to claim, and their own attendee and joining details. No orders, payment details, prices or keys.</p>
+          </div></article>
+          <article class="card"><div class="card__body">
+            <h3>Purchaser</h3>
+            <p>Buys for self or others and sees their own orders. Keys appear only as Used or Unused; learner progress is not shown.</p>
+          </div></article>
+          <article class="card"><div class="card__body">
+            <h3>Learner</h3>
+            <p>Books classes, checks My Training, and redeems keys for self-paced courses. A class booking never needs a key.</p>
+          </div></article>
+        </div>
+      </section>
+
+      <section aria-labelledby="journeys-title" class="stack">
+        <div>
+          <h2 id="journeys-title" class="h2">Six journeys to walk through</h2>
+          <p>Choose a journey to open its starting screen. Follow the on-screen actions, then switch persona when the journey crosses roles.</p>
+        </div>
+        <ol class="grid grid--3 plain-list">
+          <li class="card"><div class="card__body">
+            <p class="caption">01 · Training Administrator → Learner</p>
+            <h3>Schedule and publish a class</h3>
+            <p>Choose a portal-managed instructor-led course, set the class details, preview and publish it. Then find it in the catalogue.</p>
+            <a class="btn btn--primary" href="admin-class-editor.html" data-as-role="admin">Start scheduling</a>
+          </div></li>
+          <li class="card"><div class="card__body">
+            <p class="caption">02 · Learner</p>
+            <h3>Book an instructor-led class</h3>
+            <p>Browse without signing in, compare dates and locations, choose a class, and follow the booking through to confirmation.</p>
+            <a class="btn btn--primary" href="index.html" data-as-role="learner">Browse classes</a>
+          </div></li>
+          <li class="card"><div class="card__body">
+            <p class="caption">03 · Purchaser</p>
+            <h3>Buy 20 self-paced places</h3>
+            <p>Select Fuel Injection Basics, choose Other people, set the quantity, and see activation keys generated after the demo payment.</p>
+            <a class="btn btn--primary" href="course-detail.html?course=FIB" data-as-role="purchaser">View Fuel Injection Basics</a>
+          </div></li>
+          <li class="card"><div class="card__body">
+            <p class="caption">04 · Learner</p>
+            <h3>Redeem a course key</h3>
+            <p>Activate a sample key, see the one-year access period, then find the course in My Training.</p>
+            <a class="btn btn--primary" href="redeem-key.html" data-as-role="learner">Redeem a key</a>
+          </div></li>
+          <li class="card"><div class="card__body">
+            <p class="caption">05 · Trainer</p>
+            <h3>Claim an open class</h3>
+            <p>Review published classes without a trainer, check the conflict warning, and claim one to add it to My classes.</p>
+            <a class="btn btn--primary" href="trainer-dashboard.html" data-as-role="trainer">View My classes</a>
+          </div></li>
+          <li class="card"><div class="card__body">
+            <p class="caption">06 · Purchaser → Administrator → Trainer</p>
+            <h3>Request on-site training</h3>
+            <p>Submit a shop request, switch to Administrator to assign a trainer, then switch to Trainer to see the assigned class.</p>
+            <a class="btn btn--primary" href="onsite-request.html" data-as-role="purchaser">Start a shop request</a>
+          </div></li>
+        </ol>
+      </section>
+
+      <section class="panel stack" aria-labelledby="tbc-title">
+        <h2 id="tbc-title" class="h2">Decisions to confirm before MVP</h2>
+        <p>These are open requirements, not settled product behavior. Related screens mark them as “To be confirmed with stakeholders.”</p>
+        <ul>
+          <li>Final MVP scope; registration and identity verification.</li>
+          <li>Trainer scheduling, claim approvals, and conflict handling.</li>
+          <li>Stripe payment, refunds, and cancellation policy.</li>
+          <li>Whether only self-paced courses come from Absorb; sync details, reminder channels and message content.</li>
+          <li>Bulk learner assignment, key reassignment, and on-site pricing and approvals.</li>
+          <li>User and trainer account provisioning, permissions and reporting requirements.</li>
+        </ul>
+        <p class="note">Reset demo data from the prototype toolbar before a fresh presentation. No real bookings, payments, emails, or LMS accounts are created.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

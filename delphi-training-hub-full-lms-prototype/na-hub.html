@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#005ed2">
+  <title>Delphi Training Hub | North America prototype</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="../prototypes/_design-system/tokens-delphi.css">
+  <link rel="stylesheet" href="styles-redesign.css">
+  <link rel="stylesheet" href="na-hub.css">
+  <script src="../prototypes/na-portal/stakeholder-popups.js" defer></script>
+  <script src="na-hub.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Skip to workspace</a>
+  <section class="signin-screen" aria-labelledby="signinTitle">
+    <div class="signin-brand">
+      <img class="signin-logo" src="assets/delphi-logo-white.png" alt="Delphi">
+      <p class="signin-brand__product">Training Hub · North America</p>
+      <p class="signin-brand__headline">Everything in motion</p>
+      <p class="signin-brand__text">Book instructor-led classes, access self-paced courses and manage your training in one place.</p>
+    </div>
+    <div class="signin-panel">
+      <div class="signin-form">
+        <form id="signinForm" class="signin-form">
+          <h1 id="signinTitle">Sign in</h1>
+          <p class="signin-intro">Use a sample email and password to explore this prototype. No real authentication takes place.</p>
+          <p class="signin-status" id="signinStatus" role="status"></p>
+          <div class="form-field">
+            <label for="signinEmail">Email address</label>
+            <input class="form-control" id="signinEmail" type="email" autocomplete="username" required>
+          </div>
+          <div class="form-field">
+            <label for="signinPassword">Password</label>
+            <div class="signin-password">
+              <input class="form-control" id="signinPassword" type="password" autocomplete="current-password" required>
+              <button class="button button-secondary button-small" id="signinShowPassword" type="button" aria-pressed="false" aria-controls="signinPassword">Show</button>
+            </div>
+          </div>
+          <div class="signin-row">
+            <label class="signin-check"><input type="checkbox" id="signinRemember"> Keep me signed in</label>
+            <button type="button" class="link-button" id="forgotPassword">Forgot password?</button>
+          </div>
+          <div class="form-field">
+            <label for="signinRole">Prototype review: sign in as</label>
+            <select class="form-control" id="signinRole">
+              <option value="learner">Learner</option>
+              <option value="purchaser">Purchaser</option>
+              <option value="trainer">Trainer</option>
+              <option value="admin">Training Administrator</option>
+            </select>
+            <small>In the real portal, your account determines your role.</small>
+          </div>
+          <button class="button button-primary signin-submit" type="submit">Sign in</button>
+          <p class="signin-divider"><span>or</span></p>
+          <button class="button button-secondary signin-submit" id="signinSso" type="button">Sign in with company account (SSO)</button>
+          <p class="signin-help">Demo only: SSO opens the selected persona without connecting to a company account.</p>
+          <p class="signin-help">New to Delphi training? <button type="button" class="link-button" id="registerAccount">Create an account</button></p>
+          <p class="tbc-note">To be confirmed with stakeholders: registration and identity verification, and staff SSO.</p>
+        </form>
+        <form id="verifyForm" class="signin-form" hidden>
+          <h1>Verify your identity</h1>
+          <p>Prototype only: enter any six digits except 000000. No code is sent.</p>
+          <div class="form-field">
+            <label for="verifyCode">Verification code</label>
+            <input class="form-control" id="verifyCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+          </div>
+          <p class="signin-status" id="verifyStatus" role="alert"></p>
+          <button class="button button-primary" type="submit">Verify and continue</button>
+          <button class="button button-secondary" id="backToSignIn" type="button">Back to sign in</button>
+          <p class="tbc-note">The identity-verification method is to be confirmed with stakeholders.</p>
+        </form>
+        <button class="button button-secondary" id="browseCatalogue" type="button">Back to public catalogue</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" id="homeLink" data-explain="Return to the starting screen for the selected North America persona.">
+        <img class="brand-logo" src="assets/delphi-logo-white.png" alt="Delphi">
+        <span class="brand-copy"><strong>Training Hub</strong><small>Everything in motion</small></span>
+      </a>
+      <div class="persona-control">
+        <label for="personaSelect">View as</label>
+        <select id="personaSelect" aria-label="Select persona">
+          <option value="learner">Learner</option>
+          <option value="purchaser">Purchaser</option>
+          <option value="trainer">Trainer</option>
+          <option value="admin">Training Administrator</option>
+        </select>
+      </div>
+      <nav id="mainNav" aria-label="Primary navigation"></nav>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>North America demo</span>
+        <button class="icon-button" id="resetDemo" type="button" aria-label="Reset demo data">↻</button>
+      </div>
+    </aside>
+    <main class="main-content" id="workspace">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+        <div class="topbar-title">
+          <p class="eyebrow">North America · <span id="roleLabel">Learner</span></p>
+          <h1 id="pageTitle" tabindex="-1">My Training</h1>
+        </div>
+        <div class="topbar-actions">
+          <span class="prototype-label">Prototype · sample data</span>
+          <button class="button button-secondary button-small" id="signInButton" type="button">Sign in</button>
+          <button class="button button-secondary button-small signout-button" id="signOutButton" type="button" hidden>Sign out</button>
+        </div>
+      </header>
+      <iframe id="naFrame" name="na-workspace" title="North America training workspace"></iframe>
+    </main>
+  </div>
+</body>
+</html>

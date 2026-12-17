@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My classes – Trainer – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-staff.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="staff" data-role="trainer" data-roles="trainer" data-page="trainer-dashboard" data-states="default loading">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container stack-lg">
+      <div class="page-head">
+        <div><p class="caption" data-sample>Hi Marcus</p><h1 class="h2">My classes</h1></div>
+        <a class="btn btn--primary" href="admin-class-editor.html">Schedule a class</a>
+      </div>
+
+      <div data-state-view="default" class="stack-lg">
+        <div class="kpi-split" id="kpis" role="group" aria-label="Summary"></div>
+
+        <section aria-labelledby="my-h" class="panel stack">
+          <h2 id="my-h" class="h3" tabindex="-1">My upcoming classes</h2>
+          <div id="my-classes"></div>
+        </section>
+
+        <section aria-labelledby="open-h" class="panel stack">
+          <h2 id="open-h" class="h3">Classes open to claim</h2>
+          <p>These classes are published and some already have bookings, but no trainer is assigned yet. Claim a class to add it to your schedule.</p>
+          <div id="open-classes"></div>
+          <p class="tbc-note">Trainer scheduling and claiming rules – who approves a claim, and what happens with conflicts or two trainers claiming the same class.</p>
+        </section>
+      </div>
+
+      <div data-state-view="loading" aria-busy="true">
+        <p class="sr-only" role="status">Loading your classes…</p>
+        <div class="skeleton skeleton--row"></div><div class="skeleton skeleton--card"></div>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="claim-dialog" aria-labelledby="claim-h">
+    <div class="dialog__body">
+      <h2 id="claim-h" class="h3">Claim this class?</h2>
+      <p id="claim-context"></p>
+      <div class="alert" id="claim-conflict" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><p id="claim-conflict-text"></p></div>
+      <ul>
+        <li>You become the trainer for this class.</li>
+        <li>The class moves to My upcoming classes and appears in your calendar.</li>
+        <li>Booked learners see your name on their booking.</li>
+      </ul>
+      <div class="dialog__actions">
+        <button type="button" class="btn btn--primary" id="claim-confirm">Claim class</button>
+        <button type="button" class="btn btn--outline" data-close-dialog>Cancel</button>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

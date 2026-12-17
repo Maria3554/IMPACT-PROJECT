@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="t">
+  <title id="t">Mock image: technical training in a workshop classroom</title>
+  <rect width="640" height="360" fill="#E6E6E6"/>
+  <rect x="0" y="250" width="640" height="110" fill="#B3B3B3"/>
+  <g fill="none" stroke="#000000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="140" y="60" width="220" height="130" rx="8"/>
+    <path d="M170 100h120M170 130h160M170 160h90"/>
+    <circle cx="440" cy="110" r="26"/>
+    <path d="M400 230v-40a40 40 0 0 1 80 0v40"/>
+  </g>
+  <rect x="16" y="16" width="148" height="30" rx="4" fill="#000000"/>
+  <text x="90" y="36" font-size="14" font-family="sans-serif" font-weight="700" fill="#FFFFFF" text-anchor="middle">MOCK IMAGE</text>
+  <text x="320" y="300" font-size="16" font-family="sans-serif" fill="#000000" text-anchor="middle">Replace with approved photo: trainer with technicians</text>
+</svg>

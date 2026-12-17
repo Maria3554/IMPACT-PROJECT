@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Training – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-public.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="public" data-role="learner" data-page="my-training" data-states="default loading">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="page-head">
+        <h1 class="h2">My Training</h1>
+        <div class="row">
+          <a class="btn btn--outline" href="redeem-key.html">Redeem a key</a>
+          <a class="btn btn--secondary" href="index.html">Browse courses</a>
+        </div>
+      </div>
+
+      <div data-state-view="default">
+        <div class="tabs" role="tablist" aria-label="My Training">
+          <button type="button" role="tab" id="tab-upcoming" data-tab="upcoming" aria-controls="panel-upcoming" aria-selected="true">Upcoming (<span data-count></span>)</button>
+          <button type="button" role="tab" id="tab-past" data-tab="past" aria-controls="panel-past" aria-selected="false">Past (<span data-count></span>)</button>
+          <button type="button" role="tab" id="tab-self" data-tab="self" aria-controls="panel-self" aria-selected="false">Self-paced courses (<span data-count></span>)</button>
+        </div>
+        <div id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" tabindex="0"></div>
+        <div id="panel-past" role="tabpanel" aria-labelledby="tab-past" tabindex="0" hidden></div>
+        <div id="panel-self" role="tabpanel" aria-labelledby="tab-self" tabindex="0" class="stack" hidden></div>
+        <p class="tbc-note">Notification channels (email / SMS) and reminder content.</p>
+      </div>
+
+      <div data-state-view="loading" aria-busy="true">
+        <p class="sr-only" role="status">Loading your training…</p>
+        <div class="skeleton skeleton--row"></div><div class="skeleton skeleton--card"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

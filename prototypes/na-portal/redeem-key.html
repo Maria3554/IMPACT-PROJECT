@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Redeem an activation key – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-public.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="public" data-role="learner" data-page="redeem-key">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <div class="split-2">
+        <div class="stack">
+          <h1 class="h2">Enter your activation key</h1>
+          <p class="lead">Activation keys unlock self-paced courses in Absorb LMS. Each key gives you 1 year of access from today.</p>
+
+          <form id="redeem-form" class="panel stack" novalidate>
+            <div class="field">
+              <label for="key-input">Activation key</label>
+              <input class="input input--key" id="key-input" autocomplete="off" spellcheck="false" placeholder="ABC-1234-WXYZ" aria-describedby="key-hint">
+              <p class="hint" id="key-hint">You'll find it in the email from the person who bought your training. Letters are not case-sensitive.</p>
+            </div>
+            <button type="submit" class="btn btn--primary" id="redeem-btn">Activate key</button>
+          </form>
+
+          <section id="redeem-success" class="alert alert--success" role="status" tabindex="-1" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-checkCircle"></use></svg>
+            <div class="stack">
+              <p><strong id="rs-title">Your course is ready</strong></p>
+              <p>Key <span class="key-code" id="rs-key"></span> is now active. Your access runs until <strong id="rs-until"></strong>.</p>
+              <div class="row">
+                <a class="btn btn--primary" href="#" data-absorb><svg class="icon" aria-hidden="true"><use href="#i-external"></use></svg>Open in Absorb LMS</a>
+                <a class="btn btn--outline" href="my-training.html?tab=self-paced">Go to My Training</a>
+              </div>
+            </div>
+          </section>
+
+          <p class="note">Prototype: try <span class="key-code">DAE-7H3K-Q9MP</span> (unused), <span class="key-code">DAE-2B8N-W4RT</span> (already used), <span class="key-code">FIB-9Z1C-EXPD</span> (expired) or any unused key from an order you created in this demo.</p>
+          <p class="tbc-note">Absorb integration details – how the LMS account is created or linked and what syncs back to the portal.</p>
+        </div>
+
+        <aside class="panel panel--alt stack" aria-labelledby="keys-h">
+          <h2 id="keys-h" class="h3">About activation keys</h2>
+          <ul class="meta">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg><span>Keys are only for self-paced courses</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg><span>One key per learner – it can be used once</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>Access lasts 1 year from activation</span></li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>Booked on an in-person or virtual class? You don't need a key – check your booking email.</span></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

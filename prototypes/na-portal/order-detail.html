@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My orders – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-public.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="public" data-role="purchaser" data-page="order-detail" data-states="default empty">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container stack-lg">
+      <div class="page-head">
+        <h1 class="h2">My orders</h1>
+        <div class="row">
+          <a class="btn btn--outline" href="onsite-request.html">Request on-site training</a>
+          <a class="btn btn--secondary" href="index.html">Buy more training</a>
+        </div>
+      </div>
+
+      <div data-state-view="default" class="stack-lg">
+        <section id="orders-list" aria-label="Your orders"></section>
+        <section class="panel stack" id="order-detail" aria-label="Order detail"></section>
+      </div>
+
+      <div data-state-view="empty" class="empty-state">
+        <svg class="icon" aria-hidden="true"><use href="#i-receipt"></use></svg>
+        <h2 class="h3">You haven't bought any training yet</h2>
+        <p>Buy places on a class or self-paced course for yourself or your team. Your orders and activation keys will appear here.</p>
+        <a class="btn btn--secondary" href="index.html">Browse courses</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

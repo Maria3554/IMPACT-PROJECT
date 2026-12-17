@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-public.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="public" data-role="learner" data-roles="learner purchaser" data-page="course-detail" data-states="default error">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ol><li><a href="index.html">Courses</a></li><li aria-current="page" id="crumb-course">Course</li></ol></nav>
+
+      <div class="split-2">
+        <div class="stack-lg">
+          <section class="stack" aria-labelledby="course-title">
+            <div class="img-placeholder media-device" id="course-img" role="img" aria-label="Image placeholder">Image placeholder</div>
+            <h1 id="course-title" class="h2">Course</h1>
+            <p class="lead" id="course-summary"></p>
+            <ul class="meta meta--inline" id="facts"></ul>
+          </section>
+
+          <section id="classes-section" aria-labelledby="classes-h">
+            <h2 id="classes-h">Upcoming classes</h2>
+            <div data-state-view="default">
+              <fieldset class="option-list" id="class-options"></fieldset>
+              <p class="hint">Times are shown in the class's local time zone (ET, CT, MT or PT).</p>
+            </div>
+            <div data-state-view="error" class="alert" role="alert">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <div><p><strong>We couldn't load upcoming classes.</strong></p><p>Please try again in a moment.</p>
+                <button type="button" class="btn btn--secondary" data-retry>Try again</button></div>
+            </div>
+          </section>
+
+          <section class="stack" aria-labelledby="learn-h">
+            <h2 id="learn-h">What you'll learn</h2>
+            <ul id="learn"></ul>
+            <h3>Who it's for</h3><p id="who"></p>
+            <h3>Prerequisites</h3><p id="prereq"></p>
+          </section>
+
+          <section class="panel panel--alt stack" id="instructor-info" aria-labelledby="book-h">
+            <h2 id="book-h" class="h3">What you get when you book a class</h2>
+            <ul class="meta">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg><span>A booking notification with the address or the joining link for virtual classes</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span>A calendar invite for Google Calendar or Apple Calendar</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg><span>Reminders 2 weeks, 1 week and 24 hours before the class</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span>A verified account, so the trainer knows who is attending</span></li>
+            </ul>
+            <p class="note">Instructor-led classes don't need an activation key – your booking is your place.</p>
+            <p class="tbc-note">Identity-verification method. Cancellation and refund policy.</p>
+          </section>
+
+          <section class="panel panel--alt stack" id="self-info" aria-labelledby="self-h" hidden>
+            <h2 id="self-h" class="h3">How self-paced access works</h2>
+            <ol>
+              <li>Buy one place for yourself or several places for your team.</li>
+              <li>You get one activation key per place straight away.</li>
+              <li>Each learner enters their key on <strong>Redeem a key</strong> and opens the course in Absorb LMS.</li>
+              <li>Access lasts 1 year from the day the key is activated.</li>
+            </ol>
+            <p class="tbc-note">Absorb integration details (account creation, what syncs and how often).</p>
+          </section>
+        </div>
+
+        <aside class="panel sticky stack" aria-label="Booking summary" id="side"></aside>
+      </div>
+    </div>
+    <div class="sticky-cta" id="mobile-cta"></div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

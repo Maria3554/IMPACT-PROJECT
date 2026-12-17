@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookings and orders – Training Administrator – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-staff.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="staff" data-role="admin" data-roles="admin" data-page="admin-bookings" data-states="default loading">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container stack">
+      <div class="page-head">
+        <h1 class="h2" id="page-h" tabindex="-1">Bookings &amp; orders</h1>
+        <button type="button" class="btn btn--outline" id="export"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>Export bookings (CSV)</button>
+      </div>
+
+      <div data-state-view="default">
+        <div class="tabs" role="tablist" aria-label="Bookings and orders">
+          <button type="button" role="tab" id="tab-bookings" data-tab="bookings" aria-controls="panel-bookings" aria-selected="true">Bookings (classes)</button>
+          <button type="button" role="tab" id="tab-orders" data-tab="orders" aria-controls="panel-orders" aria-selected="false">Orders and payments</button>
+        </div>
+
+        <div id="panel-bookings" role="tabpanel" aria-labelledby="tab-bookings" class="stack">
+          <form class="toolbar" id="b-filters" role="search" aria-label="Filter bookings">
+            <div class="field"><label for="b-q">Search</label><input class="input" type="search" id="b-q" placeholder="Name, email, booking ID, shop"></div>
+            <div class="field"><label for="b-class">Class</label><select class="select" id="b-class"></select></div>
+            <div class="field"><label for="b-status">Status</label>
+              <select class="select" id="b-status"><option value="">All statuses</option><option>Confirmed</option><option>Cancelled</option><option>Completed</option></select></div>
+          </form>
+          <p class="caption" id="b-count" role="status"></p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption class="sr-only">Class bookings – one row per learner place</caption>
+              <thead><tr><th scope="col">Booking ID</th><th scope="col">Learner</th><th scope="col">Class</th><th scope="col">Purchaser</th><th scope="col">Status</th><th scope="col">Actions</th></tr></thead>
+              <tbody id="booking-rows"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" class="stack" hidden>
+          <p class="note">Payments are taken by Stripe. Refunds are shown here once processed in Stripe.</p>
+          <div class="table-wrap">
+            <table class="table">
+              <caption class="sr-only">All orders</caption>
+              <thead><tr><th scope="col">Order</th><th scope="col">Date</th><th scope="col">Purchaser</th><th scope="col">Course</th><th scope="col">Type</th><th scope="col">Places</th><th scope="col">Total</th><th scope="col">Payment</th><th scope="col">Keys</th></tr></thead>
+              <tbody id="order-rows"></tbody>
+            </table>
+          </div>
+          <p class="tbc-note">Stripe payment details, refunds and cancellation policy.</p>
+        </div>
+      </div>
+
+      <div data-state-view="loading" aria-busy="true"><p class="sr-only" role="status">Loading bookings…</p><div class="skeleton skeleton--row"></div><div class="skeleton skeleton--row"></div><div class="skeleton skeleton--row"></div></div>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="cancel-dialog" aria-labelledby="cb-h">
+    <form class="dialog__body" id="cancel-form" novalidate>
+      <h2 id="cb-h" class="h3">Cancel Booking / Remove Attendee</h2>
+      <p id="cb-context"></p>
+      <ul>
+        <li>The seat is released and can be booked again.</li>
+        <li>Refund: handled in Stripe according to the cancellation policy (TBC).</li>
+        <li>The learner stops receiving reminders for this class.</li>
+      </ul>
+      <div class="field">
+        <label for="cb-reason">Reason</label>
+        <select class="select" id="cb-reason"><option value="">Choose a reason</option><option>Learner asked to cancel</option><option>Purchaser asked to cancel</option><option>Duplicate booking</option><option>Class moved or cancelled</option><option>Other</option></select>
+      </div>
+      <label class="check" for="cb-notify"><input type="checkbox" id="cb-notify" checked> Email the learner and purchaser about the cancellation</label>
+      <p class="tbc-note">Stripe refunds and cancellation policy.</p>
+      <div class="dialog__actions">
+        <button type="submit" class="btn btn--primary">Cancel booking</button>
+        <button type="button" class="btn btn--outline" data-close-dialog>Keep booking</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+.report-charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.report-chart { min-width: 0; }
+.report-chart__content { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px; }
+.report-chart__donut { width: 176px; height: 176px; flex: 0 0 176px; }
+.report-chart__donut text { fill: #101820; font: 700 14px Arial, sans-serif; text-anchor: middle; }
+.report-chart__donut .report-chart__unit { fill: #505961; font-size: 7px; font-weight: 400; }
+.report-chart__legend { display: grid; gap: 10px; flex: 1 1 130px; margin: 0; padding: 0; list-style: none; }
+.report-chart__legend li { display: flex; align-items: center; gap: 8px; }
+.report-chart__swatch { width: 12px; height: 12px; flex: 0 0 12px; border-radius: 50%; }
+.report-chart__value { margin-left: auto; font-weight: 700; }
+.report-bars { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.report-bars__heading { display: flex; justify-content: space-between; gap: 12px; }
+.report-bars__heading span { min-width: 0; overflow-wrap: anywhere; }
+.report-bars__heading strong { flex: none; }
+.report-bars__track { height: 12px; overflow: hidden; border-radius: 6px; background: #e5e9ef; }
+.report-bars__fill { display: block; height: 100%; background: #005ed2; }

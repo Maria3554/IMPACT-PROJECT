@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-public.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="public" data-role="purchaser" data-roles="purchaser learner" data-page="checkout">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container" id="checkout-main">
+      <p class="caption">Checkout</p>
+      <h1 class="h2" id="co-title">Course</h1>
+      <ol class="stepper" aria-label="Checkout steps">
+        <li aria-current="step">Places</li>
+        <li>Learners</li>
+        <li>Review &amp; pay</li>
+        <li>Confirmation</li>
+      </ol>
+
+      <div class="split-2">
+        <div>
+          <!-- Step 1: who and how many -->
+          <section data-step="1" class="stack" aria-labelledby="s1-h">
+            <h2 id="s1-h">Who is this training for?</h2>
+            <fieldset class="option-list">
+              <legend class="sr-only">Who is this training for?</legend>
+              <label class="option"><input type="radio" name="who" id="for-me" value="me" checked><span><strong>Just me</strong><br><span class="hint">One place, booked in your name.</span></span></label>
+              <label class="option"><input type="radio" name="who" id="for-others" value="others"><span><strong>Other people – my team or staff</strong><br><span class="hint">Choose how many places. You can include yourself.</span></span></label>
+            </fieldset>
+            <div id="others-fields" class="stack" hidden>
+              <div class="field">
+                <label for="qty">Number of places</label>
+                <input class="input" id="qty" type="number" min="1" value="20" inputmode="numeric" style="max-width:12ch">
+                <p class="hint" id="qty-hint"></p>
+              </div>
+              <label class="check" for="include-me"><input type="checkbox" id="include-me"> I'm also a learner (one of the places is for me)</label>
+            </div>
+            <div class="action-bar"><button type="button" class="btn btn--primary" id="to-step-2">Continue to learners</button></div>
+          </section>
+
+          <!-- Step 2: learners -->
+          <section data-step="2" class="stack" aria-labelledby="s2-h" hidden>
+            <h2 id="s2-h">Learners</h2>
+            <div data-self id="self-learners"></div>
+            <p class="tbc-note" data-self>Bulk assignment – whether the purchaser enters learner details at purchase or shares keys later.</p>
+            <div data-class-only id="assign-later-wrap" hidden>
+              <label class="check" for="assign-later"><input type="checkbox" id="assign-later"> Assign learners later (I'll add names before the class)</label>
+              <p class="tbc-note">Bulk assignment – whether learner details are entered at purchase or later. "Assign later" is shown for discussion.</p>
+            </div>
+            <div data-class-only id="learner-rows"></div>
+            <div class="action-bar">
+              <button type="button" class="btn btn--outline" data-back>Back</button>
+              <button type="button" class="btn btn--primary" id="to-step-3">Continue to review &amp; pay</button>
+            </div>
+          </section>
+
+          <!-- Step 3: review and Stripe payment (placeholder) -->
+          <section data-step="3" class="stack" aria-labelledby="s3-h" hidden>
+            <h2 id="s3-h">Review &amp; pay</h2>
+            <div id="review"></div>
+            <details>
+              <summary>Cancellation and refunds</summary>
+              <p class="tbc-note">Stripe payment details, refunds and cancellation policy.</p>
+            </details>
+
+            <div class="alert" id="pay-failed" role="alert" tabindex="-1" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <div><p><strong>Your card was declined. No payment was taken and nothing was booked.</strong></p>
+                <p>Your details are kept. Check the card details or try another card, then select Pay again. Seats are not held while you retry (rule TBC).</p></div>
+            </div>
+
+            <form id="pay-form" class="form-section" novalidate>
+              <fieldset class="plain-fieldset stack">
+                <legend class="h3">Payment by card – powered by Stripe</legend>
+                <p class="row"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg><span>Demo payment only. Stripe is not connected.</span></p>
+                <p class="note">Do not enter real card details. The real Stripe payment form is to be confirmed. Use the sample card number; a number ending in 0002 shows the declined state.</p>
+                <div class="field">
+                  <label for="card-number">Card number</label>
+                  <input class="input" id="card-number" inputmode="numeric" autocomplete="cc-number" value="4242 4242 4242 4242">
+                </div>
+                <div class="form-grid form-grid--2">
+                  <div class="field"><label for="card-exp">Expiry (MM / YY)</label><input class="input" id="card-exp" autocomplete="cc-exp" value="08 / 29"></div>
+                  <div class="field"><label for="card-cvc">Security code</label><input class="input" id="card-cvc" inputmode="numeric" autocomplete="cc-csc" value="123"></div>
+                  <div class="field"><label for="card-zip">Billing ZIP code</label><input class="input" id="card-zip" inputmode="numeric" autocomplete="postal-code" value="43215"></div>
+                </div>
+                <div class="action-bar">
+                  <button type="button" class="btn btn--outline" data-back>Back</button>
+                  <button type="submit" class="btn btn--primary" id="pay-btn">Pay</button>
+                </div>
+              </fieldset>
+            </form>
+          </section>
+        </div>
+
+        <aside class="panel sticky summary" id="summary" aria-label="Order summary"></aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

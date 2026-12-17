@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" data-brand="delphi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activation keys – Training Administrator – Delphi Training North America (prototype)</title>
+  <link rel="stylesheet" href="../_design-system/tokens-delphi.css" id="brand-tokens">
+  <link rel="stylesheet" href="../_design-system/components.css">
+  <script src="../_design-system/prototype-shell.js" defer></script>
+  <script src="../_design-system/icons.js" defer></script>
+  <script src="na-core.js" defer></script>
+  <script src="na-staff.js" defer></script>
+</head>
+<body data-region="na" data-brand-lock="delphi" data-area="staff" data-role="admin" data-roles="admin" data-page="admin-keys" data-states="default loading">
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header"></header>
+
+  <main id="main" class="page">
+    <div class="container stack">
+      <div class="page-head">
+        <div><h1 class="h2" id="page-h" tabindex="-1">Activation keys</h1>
+          <p>One key per self-paced place. A key activates 1 year of access in Absorb LMS.</p></div>
+      </div>
+
+      <div data-state-view="default" class="stack">
+        <div class="alert" id="expired-alert" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+          <div>
+            <p><strong><span id="expired-count">0</span> expired keys are still active in Absorb LMS.</strong></p>
+            <p>Absorb does not deactivate keys automatically when the 1-year access period ends. Review them and deactivate.</p>
+            <button type="button" class="btn btn--secondary btn--sm" id="show-expired">Show expired keys</button>
+          </div>
+        </div>
+
+        <form class="toolbar" role="search" aria-label="Search keys" onsubmit="return false">
+          <div class="field"><label for="k-q">Search</label><input class="input" type="search" id="k-q" placeholder="Key, order, purchaser or learner email"></div>
+          <div class="field"><label for="k-course">Course</label><select class="select" id="k-course"></select></div>
+        </form>
+        <div class="segmented" role="group" aria-label="Filter by status" id="k-filters"></div>
+
+        <div class="row row--between">
+          <p class="caption" id="k-count" role="status"></p>
+          <div class="row">
+            <span id="sel-count" aria-live="polite">0 selected</span>
+            <button type="button" class="btn btn--secondary btn--sm" id="deactivate" disabled aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-xCircle"></use></svg>Deactivate</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="table" id="key-table" tabindex="-1">
+            <caption class="sr-only">Activation keys</caption>
+            <thead><tr>
+              <th scope="col"><input type="checkbox" id="sel-all" aria-label="Select all keys in this view"></th>
+              <th scope="col">Key</th><th scope="col">Course</th><th scope="col">Order / purchaser</th><th scope="col">Redeemed by</th>
+              <th scope="col">Activated</th><th scope="col">Access ends</th><th scope="col">Status</th>
+            </tr></thead>
+            <tbody id="key-rows"></tbody>
+          </table>
+        </div>
+        <p class="tbc-note">Absorb integration details – whether "Deactivate" here also removes access in Absorb automatically, or is a manual step. Whether unused keys expire.</p>
+      </div>
+
+      <div data-state-view="loading" aria-busy="true"><p class="sr-only" role="status">Loading keys…</p><div class="skeleton skeleton--row"></div><div class="skeleton skeleton--row"></div><div class="skeleton skeleton--row"></div></div>
+    </div>
+  </main>
+
+  <dialog class="dialog" id="deactivate-dialog" aria-labelledby="dk-h">
+    <form class="dialog__body" id="deactivate-form" novalidate>
+      <h2 id="dk-h" class="h3">Deactivate keys?</h2>
+      <ul id="dk-impact"></ul>
+      <div class="alert" id="dk-warning" hidden><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg><p>Some selected keys are still within their 1-year access period. Those learners will lose access early.</p></div>
+      <div class="field">
+        <label for="dk-reason">Reason</label>
+        <select class="select" id="dk-reason"><option value="">Choose a reason</option><option>Access period ended</option><option>Order refunded</option><option>Key shared or misused</option><option>Other</option></select>
+      </div>
+      <div class="dialog__actions">
+        <button type="submit" class="btn btn--primary">Deactivate keys</button>
+        <button type="button" class="btn btn--outline" data-close-dialog>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="site-footer"></footer>
+</body>
+</html>

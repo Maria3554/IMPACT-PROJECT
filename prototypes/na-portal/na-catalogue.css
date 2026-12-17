@@ -1,0 +1,12 @@
+.catalogue-filters__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 16px; }
+.catalogue-filters__options, .catalogue-filters__choices { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; }
+.catalogue-filters__options { margin-top: 16px; gap: 8px 24px; align-items: end; }
+.catalogue-filters__types { flex: 1 1 400px; }
+.catalogue-filters__types legend { font-weight: var(--weight-strong); font-size: 0.9375rem; }
+.catalogue-filters__options .check { align-items: center; }
+.catalogue-filters__options .check input { margin-top: 0; }
+#show-results { margin-top: 12px; }
+#results > .grid { grid-template-columns: minmax(0, 1fr); }
+#results img.card__media { width: 100%; object-fit: cover; }
+@media (min-width: 600px) { #results > .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { #results > .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
