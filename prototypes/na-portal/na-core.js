@@ -9,7 +9,7 @@
   const params = new URLSearchParams(location.search);
   if (window.name === 'na-workspace' && window.parent !== window) {
     const styles = document.createElement('link');
-    styles.rel = 'stylesheet'; styles.href = 'na-hub-embed.css';
+    styles.rel = 'stylesheet'; styles.href = 'na-hub-embed.css?v=glass-1';
     document.head.appendChild(styles);
     const explanations = document.createElement('script');
     explanations.src = 'stakeholder-popups.js';
