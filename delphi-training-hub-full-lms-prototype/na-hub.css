@@ -1,6 +1,6 @@
 [hidden] { display: none !important; }
 .app-shell { grid-template-columns: 252px minmax(0, 1fr); background: #f4f4f4; }
-.sidebar, .signin-brand { background: #100501; } /* Matches the logo image background. */
+.sidebar, .signin-brand, .hub-footer { background: #100501; } /* Matches the logo image background. */
 .sidebar {
   padding: 22px 14px 18px;
   border-right: 1px solid rgba(255, 255, 255, .18);
@@ -58,6 +58,13 @@
 .topbar::after { display: block; background: var(--brand-red); }
 .topbar h1 { font-size: clamp(1.35rem, calc(2vw * var(--font-scale, 1)), 1.75rem); letter-spacing: -.35px; }
 #naFrame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: transparent; }
+.hub-footer {
+  flex: none;
+  padding: 4px 16px;
+  color: var(--brand-white);
+}
+.hub-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
+.hub-footer a { color: inherit; text-decoration: underline; }
 .prototype-label { font-size: .875rem; font-weight: var(--weight-strong); }
 .button, .form-control, .persona-control select { font-size: 1rem; }
 .sidebar-footer .icon-button { cursor: pointer; }
