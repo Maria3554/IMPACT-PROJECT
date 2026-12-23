@@ -1,0 +1,73 @@
+/* Garage 360 theme tokens for the multi-brand training portal. */
+
+@import url("https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@200;400;700&display=swap");
+
+@font-face { font-family: "Lexend Deca Bundled"; src: url("../../delphi-training-hub-full-lms-prototype/assets/lexend-deca-200.ttf") format("truetype"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "Lexend Deca Bundled"; src: url("../../delphi-training-hub-full-lms-prototype/assets/lexend-deca-400.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Lexend Deca Bundled"; src: url("../../delphi-training-hub-full-lms-prototype/assets/lexend-deca-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --brand-blue: #151515;
+  --brand-red: #E2231A;
+  --brand-gray-light: #E6E6E6;
+  --brand-black: #111111;
+  --brand-white: #FFFFFF;
+  --brand-green: #DCEBDD;
+  --brand-orange: #F5E5CF;
+  --brand-pink: #FBE8E7;
+
+  --color-page: var(--brand-white);
+  --color-surface: var(--brand-white);
+  --color-surface-alt: #F4F4F4;
+  --color-text: var(--brand-black);
+  --color-text-muted: #505050;
+  --color-border: var(--brand-gray-light);
+  --color-header-bg: var(--brand-white);
+  --color-header-text: var(--brand-black);
+  --color-footer-bg: var(--brand-black);
+  --color-footer-text: var(--brand-white);
+  --color-hero-bg: var(--brand-black);
+  --color-hero-text: var(--brand-white);
+  --color-accent: var(--brand-red);
+  --color-focus: var(--brand-black);
+
+  --btn-primary-bg: var(--brand-black);
+  --btn-primary-text: var(--brand-white);
+  --btn-primary-hover-bg: #333333;
+  --btn-secondary-bg: var(--brand-black);
+  --btn-secondary-text: var(--brand-white);
+  --btn-outline-border: var(--brand-black);
+  --btn-outline-text: var(--brand-black);
+
+  --status-success-bg: var(--brand-green);       --status-success-text: var(--brand-black);  --status-success-border: var(--brand-green);
+  --status-warning-bg: var(--brand-orange);      --status-warning-text: var(--brand-black);  --status-warning-border: var(--brand-orange);
+  --status-error-bg: var(--brand-white);         --status-error-text: var(--brand-black);    --status-error-border: var(--brand-red);
+  --status-neutral-bg: var(--brand-gray-light);  --status-neutral-text: var(--brand-black);  --status-neutral-border: var(--brand-gray-light);
+  --status-highlight-bg: var(--brand-pink);      --status-highlight-text: var(--brand-black);--status-highlight-border: var(--brand-pink);
+
+  --font-heading: Arial, "Lexend Deca Bundled", "Lexend Deca", sans-serif;
+  --font-body: Arial, "Lexend Deca Bundled", "Lexend Deca", sans-serif;
+  --font-cta: Arial, "Lexend Deca Bundled", "Lexend Deca", sans-serif;
+  --weight-h1: 700;  --weight-h2: 700;  --weight-body: 400;  --weight-strong: 700;  --weight-cta: 700;
+  --transform-h1: none;
+  --transform-cta: none;
+  --size-cta: 16px;
+  --letter-cta: 0;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-footer-top: 0;
+  --logo-height: 48px;
+  --shadow-card: 0 2px 8px rgba(17, 17, 17, 0.08);
+  --space-unit: 8px;
+}
+
+body[data-region="na"] {
+  --color-header-bg: var(--brand-white);
+  --color-header-text: var(--brand-black);
+  --color-header-accent: var(--brand-red);
+  --color-header-border: var(--brand-gray-light);
+  --color-footer-bg: var(--brand-black);
+  --color-footer-text: var(--brand-white);
+}

@@ -1,6 +1,6 @@
-/* Delphi Training Hub – visual redesign (styles only).
-   Loaded by index-redesign.html after ../prototypes/_design-system/tokens-delphi.css.
-   Uses only Delphi tokens (Delphi Blue, Black, Light Grey, White + UI secondary palette); no new colours.
+/* Training Hub visual redesign (styles only).
+   Loaded by na-hub.html after Garage 360 theme tokens.
+   Uses Garage 360 theme tokens; no brand colours are defined in this stylesheet.
    Every selector used by app.js is kept: .nav-item/.active, .sidebar.open, .modal-backdrop.hidden, .pill.success/.warning/.danger, etc. */
 
 /* ---------- Base ---------- */
@@ -20,7 +20,7 @@ img { max-width: 100%; }
 h1, h2, h3, h4 { font-family: var(--font-heading); color: var(--brand-black); }
 small { font-size: 0.8125rem; }
 
-/* App shell: Delphi Blue sidebar, white workspace */
+/* App shell: black sidebar, white workspace */
 .app-shell { min-height: 100vh; display: grid; grid-template-columns: 280px minmax(0, 1fr); }
 .sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; gap: 4px;
   padding: 24px 16px 20px; color: var(--brand-white); background: var(--brand-blue); z-index: 20; }
@@ -48,7 +48,7 @@ small { font-size: 0.8125rem; }
 .main-content { min-width: 0; background: var(--brand-white); }
 .topbar { position: sticky; top: 0; z-index: 15; min-height: 96px; display: flex; align-items: center; gap: 20px; padding: 16px 40px;
   background: var(--brand-white); border-bottom: 1px solid var(--brand-gray-light); }
-/* Delphi Tab Highlight under the page headline, 81° slant */
+/* Red accent tab under the page headline */
 .topbar::after { content: ""; position: absolute; left: 40px; bottom: -3px; width: 88px; height: 5px; background: var(--brand-blue);
   border-bottom-right-radius: 4px; transform: skewX(-9deg); transform-origin: left; }
 .topbar h1 { margin: 0; font-size: clamp(1.5rem, 2.4vw, 2.25rem); font-weight: var(--weight-h1); line-height: 1.15; letter-spacing: -0.6px; }
@@ -71,7 +71,7 @@ small { font-size: 0.8125rem; }
   border-radius: var(--radius-sm); font-size: 1.25rem; }
 .view { max-width: 1440px; margin: 0 auto; padding: 36px 40px 64px; }
 
-/* ---------- Dashboard hero (Delphi Blue 'frame' with one large rounded corner) ---------- */
+/* ---------- Dashboard hero ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 0.8fr); gap: 24px; margin-bottom: 32px; }
 .hero-main { position: relative; min-height: 280px; padding: 40px 44px 48px; color: var(--brand-white); background: var(--brand-blue);
   border-radius: 4px 96px 4px 4px; display: flex; flex-direction: column; justify-content: center; }

@@ -27,7 +27,7 @@
   document.addEventListener('click', e => {
     if (e.target.closest('[data-join]')) { e.preventDefault(); N.toast('Prototype: the virtual class would open in the meeting tool.'); }
     if (e.target.closest('[data-map]')) { e.preventDefault(); N.toast('Prototype: the address would open in your maps app.'); }
-    if (e.target.closest('[data-absorb]')) { e.preventDefault(); N.toast('Prototype: Absorb LMS would open in a new tab, signed in with your Delphi Training account.'); }
+    if (e.target.closest('[data-absorb]')) { e.preventDefault(); N.toast('Prototype: Absorb LMS would open in a new tab, signed in with your Garage 360 Training account.'); }
   });
 
   // ---------- Catalogue (index.html) ----------
@@ -125,7 +125,7 @@
   function initCourseDetail() {
     const code = COURSES[params.get('course')] ? params.get('course') : 'DCR';
     const c = COURSES[code];
-    document.title = c.title + ' – Delphi Training North America (prototype)';
+    document.title = c.title + ' – Garage 360 Training North America (prototype)';
     $('#crumb-course').textContent = c.title;
     $('#course-title').textContent = c.title;
     $('#course-summary').textContent = c.summary;

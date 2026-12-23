@@ -13,4 +13,4 @@
 .report-bars__heading span { min-width: 0; overflow-wrap: anywhere; }
 .report-bars__heading strong { flex: none; }
 .report-bars__track { height: 12px; overflow: hidden; border-radius: 6px; background: #e5e9ef; }
-.report-bars__fill { display: block; height: 100%; background: #005ed2; }
+.report-bars__fill { display: block; height: 100%; background: var(--brand-red); }

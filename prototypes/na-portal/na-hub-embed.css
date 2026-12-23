@@ -1,9 +1,9 @@
 html { overflow-x: hidden; font-size: 16px; }
 body {
   background:
-    radial-gradient(ellipse at 92% 8%, rgba(0, 94, 210, .08), transparent 34rem),
-    radial-gradient(ellipse at 8% 82%, rgba(0, 94, 210, .045), transparent 30rem),
-    #f4f8fc;
+    radial-gradient(ellipse at 92% 8%, rgba(17, 17, 17, .045), transparent 34rem),
+    radial-gradient(ellipse at 8% 82%, rgba(226, 35, 26, .025), transparent 30rem),
+    #f7f7f7;
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -18,7 +18,7 @@ h3, .h3 { font-size: 1.0625rem; line-height: 1.35; }
 .container { width: min(1280px, 100% - 64px); }
 .section { padding-top: 20px; }
 .panel, .card, .filters, .table-wrap, .toolbar, .form-section, .option, .summary, .calendar {
-  border: 1px solid rgba(0, 94, 210, .14);
+  border: 1px solid rgba(17, 17, 17, .12);
   border-radius: 16px;
   background: rgba(255, 255, 255, .76);
   box-shadow: 0 12px 32px rgba(16, 24, 32, .06), inset 0 1px 0 rgba(255, 255, 255, .8);
@@ -27,12 +27,12 @@ h3, .h3 { font-size: 1.0625rem; line-height: 1.35; }
 .filters, .panel--alt { background: rgba(255, 255, 255, .68); }
 .panel--alt, .toolbar, .form-section, .summary, .calendar { background: rgba(255, 255, 255, .7); }
 .option { border-radius: 12px; }
-.option:hover { border-color: rgba(0, 94, 210, .45); background: rgba(255, 255, 255, .9); }
-.option:has(input:checked) { border-color: rgba(0, 94, 210, .55); background: rgba(0, 94, 210, .09); }
+.option:hover { border-color: rgba(226, 35, 26, .45); background: rgba(255, 255, 255, .9); }
+.option:has(input:checked) { border-color: var(--brand-red); background: rgba(226, 35, 26, .06); }
 .kpi-split { gap: 14px; overflow: visible; background: transparent; }
 .kpi-split > div {
   background: rgba(255, 255, 255, .76);
-  border: 1px solid rgba(0, 94, 210, .14);
+  border: 1px solid rgba(17, 17, 17, .12);
   border-radius: 16px;
   box-shadow: 0 12px 32px rgba(16, 24, 32, .06);
   backdrop-filter: blur(14px) saturate(125%);
@@ -40,27 +40,27 @@ h3, .h3 { font-size: 1.0625rem; line-height: 1.35; }
 .kpi-number { font-size: 2rem; }
 .hero {
   border-radius: 18px;
-  background: rgba(0, 94, 210, .94);
-  box-shadow: 0 18px 40px rgba(0, 55, 125, .16);
+  background: var(--brand-black);
+  box-shadow: 0 18px 40px rgba(17, 17, 17, .12);
   backdrop-filter: blur(16px) saturate(125%);
 }
 .btn { min-height: 44px; padding-inline: 18px; font-size: 1rem; }
 .btn--sm { font-size: .875rem; }
-.btn--secondary { color: var(--brand-blue); background: rgba(255, 255, 255, .82); border-color: rgba(0, 94, 210, .5); }
+.btn--secondary { color: var(--brand-black); background: rgba(255, 255, 255, .82); border-color: rgba(17, 17, 17, .5); }
 .btn--secondary:hover { color: var(--brand-white); background: var(--brand-blue); }
 .input, .select { min-height: 44px; border: 1px solid rgba(16, 24, 32, .55); background: rgba(255, 255, 255, .86); }
-.tabs { border-color: rgba(0, 94, 210, .18); }
-.ticker { background: rgba(255, 255, 255, .68); border-bottom-color: rgba(0, 94, 210, .12); backdrop-filter: blur(12px); }
-.tbc-note { border-width: 1px; border-color: rgba(0, 94, 210, .3); background: rgba(255, 255, 255, .72); }
-.note { background: rgba(0, 94, 210, .055); border-radius: 8px; }
-.empty-state { border-width: 1px; border-color: rgba(0, 94, 210, .25); border-radius: 16px; background: rgba(255, 255, 255, .48); }
+.tabs { border-color: rgba(17, 17, 17, .18); }
+.ticker { background: rgba(255, 255, 255, .68); border-bottom-color: rgba(17, 17, 17, .12); backdrop-filter: blur(12px); }
+.tbc-note { border-width: 1px; border-color: rgba(226, 35, 26, .3); background: rgba(255, 255, 255, .72); }
+.note { background: rgba(17, 17, 17, .045); border-radius: 8px; }
+.empty-state { border-width: 1px; border-color: rgba(17, 17, 17, .2); border-radius: 16px; background: rgba(255, 255, 255, .48); }
 .table { background: transparent; }
-.table th { background: rgba(0, 94, 210, .08); }
+.table th { background: rgba(17, 17, 17, .06); }
 .dialog { background: rgba(255, 255, 255, .84); backdrop-filter: blur(18px) saturate(130%); }
 .dialog::backdrop { background: rgba(16, 24, 32, .28); backdrop-filter: blur(6px); }
-.sticky-cta { background: rgba(255, 255, 255, .8); border-top: 1px solid rgba(0, 94, 210, .18); backdrop-filter: blur(14px); }
+.sticky-cta { background: rgba(255, 255, 255, .8); border-top: 1px solid rgba(17, 17, 17, .18); backdrop-filter: blur(14px); }
 .hero .btn--outline { color: var(--brand-white); border-color: var(--brand-white); }
-.hero .btn--secondary { color: var(--brand-blue); background: var(--brand-white); border-color: var(--brand-white); }
+.hero .btn--secondary { color: var(--brand-black); background: var(--brand-white); border-color: var(--brand-white); }
 @media (prefers-reduced-transparency: reduce) {
   .panel, .card, .filters, .table-wrap, .toolbar, .form-section, .option, .summary, .calendar,
   .kpi-split > div, .panel--alt, .ticker, .tbc-note, .empty-state, .dialog, .sticky-cta, .hero {

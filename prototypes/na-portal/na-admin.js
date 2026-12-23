@@ -166,19 +166,19 @@
       const booked = classes.reduce((sum, c) => sum + c.bookedTotal, 0);
       const capacity = classes.reduce((sum, c) => sum + c.seats, 0);
       $('#class-charts').innerHTML = chart('Class delivery', 'classes', [
-        { label: 'In-person', value: classes.filter(c => c.type === 'In-person').length, color: '#005ed2' },
+        { label: 'In-person', value: classes.filter(c => c.type === 'In-person').length, color: '#E2231A' },
         { label: 'Virtual', value: classes.filter(c => c.type === 'Virtual').length, color: '#00a789' }
       ], true) + chart('Seat utilization', 'places', [
-        { label: 'Booked', value: booked, color: '#005ed2' },
+        { label: 'Booked', value: booked, color: '#E2231A' },
         { label: 'Available', value: capacity - booked, color: '#aebbc9' }
       ]) + chart('Booked places by delivery', 'booked places', [
-        { label: 'In-person', value: classes.filter(c => c.type === 'In-person').reduce((sum, c) => sum + c.bookedTotal, 0), color: '#005ed2' },
+        { label: 'In-person', value: classes.filter(c => c.type === 'In-person').reduce((sum, c) => sum + c.bookedTotal, 0), color: '#E2231A' },
         { label: 'Virtual', value: classes.filter(c => c.type === 'Virtual').reduce((sum, c) => sum + c.bookedTotal, 0), color: '#00a789' }
       ]);
       $('#course-chart').innerHTML = courseChart(classes);
       const keys = N.keys();
       $('#key-charts').innerHTML = chart('Activation key status', 'keys', [
-        { label: 'Unused', value: keys.filter(key => key.status === 'Unused').length, color: '#005ed2' },
+        { label: 'Unused', value: keys.filter(key => key.status === 'Unused').length, color: '#E2231A' },
         { label: 'Used', value: keys.filter(key => key.status === 'Used').length, color: '#008a71' },
         { label: 'Expired', value: keys.filter(key => key.status === 'Expired').length, color: '#d46b08' },
         { label: 'Deactivated', value: keys.filter(key => key.status === 'Deactivated').length, color: '#8a3c75' }

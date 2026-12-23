@@ -78,9 +78,9 @@
     const nav = $('#mainNav');
     const navKey = (signedIn ? 'signed-in-' : 'guest-') + currentRole;
     if (nav.dataset.role !== navKey) {
-      const items = signedIn ? roles[currentRole].nav : [['index.html', '⌕', 'Courses']];
+      const items = roles[currentRole].nav;
       nav.innerHTML = items.map(([file, symbol, label]) =>
-        '<a class="nav-item" href="' + base + file + '?role=' + (signedIn ? currentRole : 'learner') +
+        '<a class="nav-item" href="' + base + file + '?role=' + currentRole +
         '&ui=glass-2' +
         '" target="na-workspace" aria-label="' + label + '" data-explain="Open ' + label + ' for the selected North America persona.">' +
         '<span class="nav-icon" aria-hidden="true">' + symbol + '</span><span>' + label + '</span></a>').join('');

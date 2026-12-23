@@ -23,7 +23,6 @@
     document.head.appendChild(explanations);
   }
   const ASSETS = '../_assets/';
-  const HUB_ASSETS = '../../delphi-training-hub-full-lms-prototype/assets/'; // Delphi Training Hub design package (logos, favicon, fonts)
   const TODAY_ISO = '2027-01-11'; // prototype "today"
 
   // ---------- Sample data ----------
@@ -40,13 +39,13 @@
     'T-03': { name: 'Kenji Watanabe', email: 'kenji.watanabe@delphi-training.example', base: 'Sacramento, CA', tz: 'PT', bio: 'Rotating electrics and alternative fuels trainer.', subjects: ['SAR', 'H2I'], deliveryTypes: ['In-person'] }
   };
   const USERS = {
-    'U-01': { name: PEOPLE.admin.name, email: PEOPLE.admin.email, role: 'admin', org: 'Delphi Training' },
-    'U-02': { name: PEOPLE.trainer.name, email: PEOPLE.trainer.email, role: 'trainer', org: 'Delphi Training' },
+    'U-01': { name: PEOPLE.admin.name, email: PEOPLE.admin.email, role: 'admin', org: 'Garage 360 Training' },
+    'U-02': { name: PEOPLE.trainer.name, email: PEOPLE.trainer.email, role: 'trainer', org: 'Garage 360 Training' },
     'U-03': { name: PEOPLE.purchaser.name, email: PEOPLE.purchaser.email, role: 'purchaser', org: PEOPLE.purchaser.org },
     'U-04': { name: PEOPLE.learner.name, email: PEOPLE.learner.email, role: 'learner', org: '' }
   };
   const VENUES = {
-    'Auburn Hills, MI': { venue: 'Delphi Training Center, 2000 Sample Parkway, Auburn Hills, MI 48326', tz: 'ET' },
+    'Auburn Hills, MI': { venue: 'Auburn Hills Training Center, 2000 Sample Parkway, Auburn Hills, MI 48326', tz: 'ET' },
     'Dallas, TX': { venue: 'Training Center Dallas, 450 Example Blvd, Dallas, TX 75201', tz: 'CT' },
     'Sacramento, CA': { venue: 'Training Center Sacramento, 88 Demo Way, Sacramento, CA 95814', tz: 'PT' }
   };
@@ -347,7 +346,7 @@
     const course = COURSES[c.course];
     const d = (date, t) => date.replace(/-/g, '') + 'T' + to24(t) + '00';
     const loc = c.type === 'Virtual' ? 'Live online – joining link in your booking email' : c.venue;
-    download(course.code + '-' + c.date + '.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Delphi NA Training Portal Prototype//EN', 'BEGIN:VEVENT',
+    download(course.code + '-' + c.date + '.ics', ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Garage 360 NA Training Portal Prototype//EN', 'BEGIN:VEVENT',
       'UID:' + c.id + '@na-training-portal-prototype', 'DTSTART;TZID=' + TZ[c.tz] + ':' + d(c.date, c.start),
       'DTEND;TZID=' + TZ[c.tz] + ':' + d(c.endDate || c.date, c.end), 'SUMMARY:' + course.title, 'LOCATION:' + loc,
       'DESCRIPTION:Prototype sample booking – not a real event.', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n'), 'text/calendar');
@@ -393,7 +392,7 @@
   // ---------- Header & footer ----------
   function renderChrome() {
     if (!document.querySelector('link[rel="icon"]')) {
-      const fav = document.createElement('link'); fav.rel = 'icon'; fav.type = 'image/png'; fav.href = HUB_ASSETS + 'favicon.png';
+      const fav = document.createElement('link'); fav.rel = 'icon'; fav.type = 'image/svg+xml'; fav.href = '../_design-system/garage360-favicon.svg';
       document.head.appendChild(fav);
     }
     const s = store.get();
@@ -429,7 +428,7 @@
     const home = staff ? (body.dataset.role === 'trainer' ? 'trainer-dashboard.html' : 'admin-dashboard.html') : 'index.html';
     const header = $('.site-header');
     if (header) header.innerHTML = '<div class="container">' +
-      '<a class="brand-lockup" href="' + home + '" aria-label="Delphi Training North America – home"><span data-logo="header" data-logo-base="' + ASSETS + 'logos/"></span>' +
+      '<a class="brand-lockup brand-lockup--garage360" href="' + home + '" aria-label="Garage 360 Training – home"><span class="garage360-wordmark" aria-label="Garage 360"><span>GARAGE</span><strong>360</strong></span>' +
       '<span class="brand-lockup__label" aria-hidden="true">Training</span></a>' +
       '<nav class="site-nav site-nav--end" aria-label="Main"><ul>' + nav + '<li><a href="#help">Contact</a></li></ul></nav>' +
       '<div class="header-meta"><span class="role-badge">' + icon(staff ? 'grid' : 'user') + '<span data-role-label></span></span>' + who + '</div></div>';
@@ -437,14 +436,14 @@
     if (footer) {
       footer.classList.add('site-footer--bar');
       footer.innerHTML = '<div class="container footer-bar">' +
-        '<a class="brand-lockup" href="' + home + '" aria-label="Delphi Training North America – home"><img class="footer-logo" src="' + HUB_ASSETS + 'delphi-logo-white.png" alt="Delphi">' +
+        '<a class="brand-lockup brand-lockup--garage360" href="' + home + '" aria-label="Garage 360 Training – home"><span class="garage360-wordmark" aria-label="Garage 360"><span>GARAGE</span><strong>360</strong></span>' +
         '<span class="brand-lockup__label" aria-hidden="true">Training</span></a>' +
         '<nav aria-label="Footer"><ul class="footer-links">' +
         '<li><a href="mailto:na-training@example.com">Support</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></nav>' +
-        '<p class="footer-bar__tagline" data-brand-text-phinia="Everything in motion" data-brand-text-delphi="Everything in motion">Everything in motion</p></div>' +
+        '<p class="footer-bar__tagline">Training across every brand</p></div>' +
         '<div class="container footer-note"><p id="help">Help &amp; contact: <a href="mailto:na-training@example.com">na-training@example.com</a> · ' +
         '<a href="tel:+18005550199">1-800-555-0199</a> (Mon–Fri, 8 AM – 5 PM ET)</p>' +
-        '<p>Delphi Training – North America. Clickable prototype with fictional sample data. No real bookings, payments or LMS accounts.</p></div>';
+        '<p>Garage 360 Training – North America. Clickable prototype with fictional sample data. No real bookings, payments or LMS accounts.</p></div>';
     }
     if (window.PrototypeShell) window.PrototypeShell.refresh();
     // "Reset demo" in the review toolbar (review chrome only)
