@@ -10,7 +10,7 @@
 }
 .sidebar::-webkit-scrollbar { display: none; }
 .brand { padding-bottom: 16px; }
-.brand-logo { height: 40px; margin-bottom: 8px; }
+.brand-logo { width: 192px; max-width: 100%; height: auto; }
 .persona-control { padding-block: 10px 12px; }
 .persona-control label { margin-bottom: 6px; }
 .persona-control select {
@@ -62,10 +62,7 @@
 .button, .form-control, .persona-control select { font-size: 1rem; }
 .sidebar-footer .icon-button { cursor: pointer; }
 .signin-form button.link-button { display: inline-flex; align-items: center; }
-.garage360-wordmark { display: inline-flex; align-items: center; gap: .32em; color: var(--brand-white); font: 800 1.65rem/1 Arial, sans-serif; letter-spacing: .04em; }
-.garage360-wordmark strong { color: var(--brand-red); font-size: 1.1em; }
-.brand .garage360-wordmark { height: var(--logo-height); margin: 0 0 12px; color: var(--brand-white); font-size: 1.45rem; }
-.signin-logo { height: auto; width: fit-content; }
+.signin-logo { width: 280px; max-width: 100%; height: auto; }
 .topbar::after, .section-heading h2::before, .signin-form h1::before { background: var(--brand-red); }
 .signin-brand::after { background: var(--brand-red); }
 .nav-item.active::before { background: var(--brand-red); }
