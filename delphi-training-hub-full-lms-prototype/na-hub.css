@@ -1,8 +1,8 @@
 [hidden] { display: none !important; }
 .app-shell { grid-template-columns: 252px minmax(0, 1fr); background: #f4f4f4; }
+.sidebar, .signin-brand { background: #100501; } /* Matches the logo image background. */
 .sidebar {
   padding: 22px 14px 18px;
-  background: linear-gradient(155deg, #222222, var(--brand-black));
   border-right: 1px solid rgba(255, 255, 255, .18);
   box-shadow: 8px 0 32px rgba(16, 24, 32, .08);
   scrollbar-width: none;
