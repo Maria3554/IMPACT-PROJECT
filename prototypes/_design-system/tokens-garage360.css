@@ -7,7 +7,7 @@
 @font-face { font-family: "Lexend Deca Bundled"; src: url("../../delphi-training-hub-full-lms-prototype/assets/lexend-deca-700.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 
 :root {
-  --font-scale: 0.9375;
+  --font-scale: 0.875;
   font-size: calc(100% * var(--font-scale));
 
   --brand-blue: #151515;
