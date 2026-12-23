@@ -1,6 +1,6 @@
 [hidden] { display: none !important; }
 .app-shell { grid-template-columns: 252px minmax(0, 1fr); background: #f4f4f4; }
-.sidebar, .signin-brand, .hub-footer { background: #100501; } /* Matches the logo image background. */
+.sidebar, .signin-brand { background: #100501; } /* Matches the logo image background. */
 .sidebar {
   padding: 22px 14px 18px;
   border-right: 1px solid rgba(255, 255, 255, .18);
@@ -60,11 +60,22 @@
 #naFrame { display: block; flex: 1; width: 100%; min-height: 0; border: 0; background: transparent; }
 .hub-footer {
   flex: none;
-  padding: 4px 16px;
-  color: var(--brand-white);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 8px 20px;
+  padding: 8px 16px;
+  color: var(--brand-black);
+  background: var(--brand-white);
+  border-top: 1px solid var(--brand-gray-light);
+  line-height: 1.2;
 }
-.hub-footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 20px; }
-.hub-footer a { color: inherit; text-decoration: underline; }
+.hub-footer-logo { display: block; width: auto; height: 22px; object-fit: contain; }
+.hub-footer section > .hub-footer-logo { margin-bottom: 4px; }
+.hub-footer-delphi-support > .hub-footer-logo { margin-inline: auto; }
+.hub-footer-delphi { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+.hub-footer-company { justify-self: end; align-self: start; }
+.hub-footer a { text-decoration: underline; }
+.hub-footer a[href^="tel:"] { white-space: nowrap; }
 .prototype-label { font-size: .875rem; font-weight: var(--weight-strong); }
 .button, .form-control, .persona-control select { font-size: 1rem; }
 .sidebar-footer .icon-button { cursor: pointer; }
@@ -74,11 +85,15 @@
 .signin-brand::after { background: var(--brand-red); }
 .nav-item.active::before { background: var(--brand-red); }
 @media (max-width: 960px) {
-  .app-shell { grid-template-columns: 232px minmax(0, 1fr); }
+  .app-shell { grid-template-columns: minmax(0, 1fr); }
   .topbar { padding-inline: 24px; }
 }
+@media (max-width: 600px) {
+  .hub-footer { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+  .hub-footer-delphi-support { grid-column: 1 / -1; }
+  .hub-footer-company { grid-column: 2; grid-row: 1; }
+}
 @media (max-width: 680px) {
-  .app-shell { grid-template-columns: minmax(0, 1fr); }
   .topbar { min-height: 68px; padding: 10px 16px; }
   .topbar h1 { font-size: 1.25rem; }
   .prototype-label { display: none; }
